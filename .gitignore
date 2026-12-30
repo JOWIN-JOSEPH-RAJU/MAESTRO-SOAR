@@ -1,0 +1,30 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+
+# Node (if added later)
+node_modules/
+
+# Secrets & local environment
+.env
+.env.*
+*.pem
+*.key
+
+# Transient SQLite WAL/SHM & temporary web upload
+*.db-wal
+*.db-shm
+output/uploaded_scenario.log
+
+# IDE / editor leftovers
+.vscode/
+.idea/
+tempCodeRunnerFile.py

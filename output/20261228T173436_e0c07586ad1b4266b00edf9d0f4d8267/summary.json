@@ -1,0 +1,185 @@
+{
+  "run_id": "20261228T173436_e0c07586ad1b4266b00edf9d0f4d8267",
+  "source_path": "logs_ssb/access.log.21",
+  "source_type": "apache_combined",
+  "status": "completed",
+  "finished_at": "2026-12-28T17:34:56.670192+00:00",
+  "lines_read": 40901,
+  "blank_lines": 0,
+  "parse_failed": 0,
+  "mapping_failed": 0,
+  "validator_error": 0,
+  "invalid": 0,
+  "valid": 40901,
+  "partial_normalized": 291,
+  "non_standard_method": 27,
+  "saved_counts": {
+    "valid": 40901,
+    "invalid": 0,
+    "parse_failed": 0
+  },
+  "db_path": "/Users/jowinjosephraju/SOAR_AUTO/output/maestro.db",
+  "correlation": {
+    "run_id": "20261228T173436_e0c07586ad1b4266b00edf9d0f4d8267",
+    "cases_created": 3010,
+    "unique_source_ips": 587,
+    "severity_counts": {
+      "medium": 278,
+      "benign": 1926,
+      "low": 732,
+      "high": 43,
+      "critical": 31
+    },
+    "top_cases": [
+      {
+        "case_id": "CASE-20261228T173436-13.126.160.60-002",
+        "src_ip": "13.126.160.60",
+        "severity": "critical",
+        "risk_score": 100.0,
+        "event_count": 4769,
+        "signals": [
+          "suspicious_paths:386",
+          "malformed_request:3",
+          "non_standard_method:3",
+          "risky_http_methods:DELETE,PUT,TRACE",
+          "high_request_rate:1104.79_rpm",
+          "elevated_4xx:105",
+          "server_5xx:1",
+          "path_enumeration:2825"
+        ]
+      },
+      {
+        "case_id": "CASE-20261228T173436-3.108.98.183-001",
+        "src_ip": "3.108.98.183",
+        "severity": "critical",
+        "risk_score": 100.0,
+        "event_count": 2534,
+        "signals": [
+          "suspicious_paths:260",
+          "malformed_request:1",
+          "non_standard_method:2",
+          "risky_http_methods:DEBUG,DELETE,PURGE,PUT",
+          "high_request_rate:1246.23_rpm",
+          "elevated_4xx:5",
+          "path_enumeration:1997"
+        ]
+      },
+      {
+        "case_id": "CASE-20261228T173436-13.127.204.216-001",
+        "src_ip": "13.127.204.216",
+        "severity": "critical",
+        "risk_score": 100.0,
+        "event_count": 2079,
+        "signals": [
+          "suspicious_paths:152",
+          "malformed_request:2",
+          "non_standard_method:2",
+          "risky_http_methods:DEBUG,DELETE,PURGE,PUT",
+          "high_request_rate:1094.21_rpm",
+          "path_enumeration:1324"
+        ]
+      },
+      {
+        "case_id": "CASE-20261228T173436-13.126.207.41-002",
+        "src_ip": "13.126.207.41",
+        "severity": "critical",
+        "risk_score": 100.0,
+        "event_count": 1586,
+        "signals": [
+          "suspicious_paths:111",
+          "non_standard_method:2",
+          "risky_http_methods:DEBUG,DELETE,PURGE,PUT",
+          "high_request_rate:399.83_rpm",
+          "path_enumeration:1122"
+        ]
+      },
+      {
+        "case_id": "CASE-20261228T173436-3.6.132.204-001",
+        "src_ip": "3.6.132.204",
+        "severity": "critical",
+        "risk_score": 100.0,
+        "event_count": 1513,
+        "signals": [
+          "suspicious_paths:111",
+          "malformed_request:1",
+          "non_standard_method:2",
+          "risky_http_methods:DEBUG,DELETE,PURGE,PUT",
+          "high_request_rate:1513.0_rpm",
+          "path_enumeration:1112"
+        ]
+      },
+      {
+        "case_id": "CASE-20261228T173436-13.205.26.85-001",
+        "src_ip": "13.205.26.85",
+        "severity": "critical",
+        "risk_score": 100.0,
+        "event_count": 576,
+        "signals": [
+          "suspicious_paths:40",
+          "malformed_request:2",
+          "non_standard_method:1",
+          "risky_http_methods:DEBUG,DELETE",
+          "high_request_rate:576.0_rpm",
+          "path_enumeration:302"
+        ]
+      },
+      {
+        "case_id": "CASE-20261228T173436-162.142.125.43-001",
+        "src_ip": "162.142.125.43",
+        "severity": "critical",
+        "risk_score": 100.0,
+        "event_count": 5,
+        "signals": [
+          "known_scanner_ua:1",
+          "tls_on_http_port:2",
+          "non_standard_method:1",
+          "risky_http_methods:PRI",
+          "elevated_4xx:3"
+        ]
+      },
+      {
+        "case_id": "CASE-20261228T173436-167.94.138.180-001",
+        "src_ip": "167.94.138.180",
+        "severity": "critical",
+        "risk_score": 100.0,
+        "event_count": 5,
+        "signals": [
+          "known_scanner_ua:1",
+          "tls_on_http_port:2",
+          "non_standard_method:1",
+          "risky_http_methods:PRI",
+          "elevated_4xx:3"
+        ]
+      },
+      {
+        "case_id": "CASE-20261228T173436-167.94.146.57-001",
+        "src_ip": "167.94.146.57",
+        "severity": "critical",
+        "risk_score": 100.0,
+        "event_count": 5,
+        "signals": [
+          "known_scanner_ua:1",
+          "tls_on_http_port:2",
+          "non_standard_method:1",
+          "risky_http_methods:PRI",
+          "elevated_4xx:3"
+        ]
+      },
+      {
+        "case_id": "CASE-20261228T173436-206.168.34.121-001",
+        "src_ip": "206.168.34.121",
+        "severity": "critical",
+        "risk_score": 100.0,
+        "event_count": 5,
+        "signals": [
+          "known_scanner_ua:1",
+          "tls_on_http_port:2",
+          "non_standard_method:1",
+          "risky_http_methods:PRI",
+          "elevated_4xx:3"
+        ]
+      }
+    ]
+  },
+  "error": null
+}

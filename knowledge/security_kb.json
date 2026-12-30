@@ -1,0 +1,107 @@
+[
+  {
+    "id": "MITRE-T1595",
+    "category": "mitre_attack",
+    "title": "T1595 — Active Scanning",
+    "tags": ["scanning", "recon", "masscan", "nmap", "censys", "zgrab", "path_enumeration", "scanner_ua", "404"],
+    "content": "Adversaries execute active reconnaissance scans to gather information usable during targeting. Indicators include known scanner user agents (masscan, nmap, zgrab, censys, expanse, nikto), high-rate path enumeration, and sequential HTTP probing across many URIs. Recommended response: rate-limit or block abusive external source IPs and escalate persistent scanning campaigns."
+  },
+  {
+    "id": "MITRE-T1595.002",
+    "category": "mitre_attack",
+    "title": "T1595.002 — Vulnerability Scanning",
+    "tags": ["wp-admin", "wp-login", "env", "git", "phpmyadmin", "actuator", "login", "suspicious_paths", "web_scanning", "vulnerability"],
+    "content": "Adversaries scan web services for known vulnerabilities and exposed secrets such as /.env, /.git, /wp-admin, /wp-login.php, /admin/login.asp, /login.cgi, /phpmyadmin, and /actuator endpoints. Recommended response: block external scanner IP at perimeter/WAF, review any 200 responses for possible exposure, and alert SOC analyst."
+  },
+  {
+    "id": "MITRE-T1190",
+    "category": "mitre_attack",
+    "title": "T1190 — Exploit Public-Facing Application",
+    "tags": ["exploit", "shell", "cmd", "sql", "union", "passwd", "traversal", "delete", "put", "debug", "purge", "5xx", "500", "501"],
+    "content": "Adversaries attempt to exploit flaws in internet-facing web servers using crafted paths, traversal sequences (../), command injection, SQL injection, or disallowed HTTP methods (PUT, DELETE, DEBUG, TRACE, PURGE). Server 5xx responses during probing warrant urgent investigation. Recommended response: block source IP, inspect target endpoint integrity, and consider endpoint isolation if compromise is suspected."
+  },
+  {
+    "id": "MITRE-T1046",
+    "category": "mitre_attack",
+    "title": "T1046 — Network Service Discovery",
+    "tags": ["tls_on_http_port", "pri", "non_standard_method", "malformed_request", "binary", "protocol", "connect", "http2"],
+    "content": "Adversaries probe network services using unexpected protocols or handshakes, such as sending TLS ClientHello (\\x16\\x03\\x01) bytes to plaintext HTTP ports, HTTP/2 connection prefaces (PRI), CONNECT tunneling probes, or fuzzed HTTP verbs. Recommended response: log and monitor low-volume probes; block external IPs combining protocol probing with scanner signatures."
+  },
+  {
+    "id": "MITRE-T1110",
+    "category": "mitre_attack",
+    "title": "T1110 — Brute Force",
+    "tags": ["login", "wp-login", "j_security_check", "auth", "401", "403", "brute_force", "credential", "post"],
+    "content": "Adversaries repeatedly submit credentials to web login endpoints (/login, /wp-login.php, /admin/login.asp, /j_security_check) to gain unauthorized access. Indicators include repeated POST requests to authentication paths and elevated 401/403 status codes. Recommended response: block or rate-limit source IP and disable compromised or targeted accounts pending analyst review."
+  },
+  {
+    "id": "MITRE-T1498",
+    "category": "mitre_attack",
+    "title": "T1498 — Network Denial of Service / Traffic Flood",
+    "tags": ["dos", "burst", "high_request_rate", "flood", "rpm", "408", "empty_request_line", "availability"],
+    "content": "Adversaries exhaust web server resources through high-velocity request bursts (hundreds or thousands of requests per minute) or repeated slow/empty HTTP 408 connections. Recommended response: immediately rate-limit or block high-volume external IP and monitor server availability."
+  },
+  {
+    "id": "CWE-200",
+    "category": "cwe_cve",
+    "title": "CWE-200 — Exposure of Sensitive Information",
+    "tags": [".env", ".git", "backup", "config.json", "swagger", "actuator", "exposure", "info_disclosure"],
+    "content": "Exposing environment files, git metadata, backups, or actuator endpoints allows attackers to harvest secrets and architecture details. Check whether any sensitive URI returned HTTP 200 and rotate credentials immediately if confirmed."
+  },
+  {
+    "id": "CWE-22",
+    "category": "cwe_cve",
+    "title": "CWE-22 — Improper Limitation of a Pathname (Path Traversal)",
+    "tags": ["../", "passwd", "traversal", "lfi", "file"],
+    "content": "Directory traversal payloads attempt to escape the web root to read sensitive operating system files such as /etc/passwd. Block attacking IPs and verify web server path normalization."
+  },
+  {
+    "id": "CWE-749",
+    "category": "cwe_cve",
+    "title": "CWE-749 — Exposed Dangerous Method or Function",
+    "tags": ["put", "delete", "trace", "debug", "purge", "connect", "non_standard_method", "501"],
+    "content": "Allowing unsafe HTTP methods such as PUT, DELETE, TRACE, DEBUG, or CONNECT on public endpoints expands attack surface for file tampering, cross-site tracing, or proxy abuse."
+  },
+  {
+    "id": "POL-SAFE-001",
+    "category": "security_policy",
+    "title": "Policy POL-SAFE-001 — Internal & Loopback Asset Protection",
+    "tags": ["internal", "loopback", "::1", "127.0.0.1", "safelist", "block_ip", "policy"],
+    "content": "MAESTRO must NEVER automatically block, rate-limit, or isolate loopback or allowlisted internal IP addresses (::1, 127.0.0.1, localhost). Any destructive action targeting a safelisted asset must be BLOCKED by the policy controller."
+  },
+  {
+    "id": "POL-AUTH-002",
+    "category": "security_policy",
+    "title": "Policy POL-AUTH-002 — Autonomous vs Human-Approved Containment",
+    "tags": ["approval", "block_ip", "isolate_endpoint", "disable_account", "confidence", "policy", "hitl"],
+    "content": "Low-blast-radius external IP blocking (block_ip, rate_limit_ip) may execute automatically when severity is critical and validator confidence >= 0.80 with cited event evidence. High-blast-radius actions (isolate_endpoint, disable_account) ALWAYS require SOC analyst approval before execution."
+  },
+  {
+    "id": "POL-EVID-003",
+    "category": "security_policy",
+    "title": "Policy POL-EVID-003 — Mandatory Evidence Grounding",
+    "tags": ["evidence", "hallucination", "citation", "record_id", "policy", "validation"],
+    "content": "Every proposed response action must reference at least one verified record_id present in Shared Incident Memory for that case. Actions lacking valid evidence references must be rejected by the policy engine."
+  },
+  {
+    "id": "PB-SCAN-001",
+    "category": "soar_playbook",
+    "title": "Playbook PB-SCAN-001 — Automated Web Scanning Containment",
+    "tags": ["scanning", "web_scanning", "block_ip", "rate_limit_ip", "playbook", "path_enumeration"],
+    "content": "CACAO-style playbook for high-rate web scanning: (1) Verify source IP is external and not allowlisted; (2) Confirm anomalous RPM, scanner UA, or suspicious path probes; (3) Execute block_ip on WAF/firewall for critical scans or rate_limit_ip for medium-risk probes; (4) Record audit trail and notify SOC analyst."
+  },
+  {
+    "id": "PB-EXPLOIT-002",
+    "category": "soar_playbook",
+    "title": "Playbook PB-EXPLOIT-002 — Web Exploitation & Endpoint Isolation",
+    "tags": ["exploit", "5xx", "200", "isolate_endpoint", "block_ip", "playbook", "critical"],
+    "content": "CACAO-style playbook for suspected exploitation: (1) Block attacking external IP; (2) Inspect HTTP 200/500 responses on sensitive paths; (3) Recommend isolate_endpoint if post-exploitation indicators or server anomalies persist (requires analyst approval); (4) Escalate incident ticket with full OCSF evidence chain."
+  },
+  {
+    "id": "PB-AUTH-003",
+    "category": "soar_playbook",
+    "title": "Playbook PB-AUTH-003 — Credential Attack & Account Lockout",
+    "tags": ["brute_force", "login", "disable_account", "block_ip", "playbook", "401", "403"],
+    "content": "CACAO-style playbook for brute force or credential attacks: (1) Block/rate-limit source IP; (2) Check targeted authenticated_user or admin accounts; (3) Propose disable_account (requires SOC analyst approval); (4) Trigger password reset alert and continuous monitoring."
+  }
+]

@@ -1,0 +1,69 @@
+{
+  "run_id": "20261228T181113_c41ddede57574306afbb52b67d0caa33",
+  "source_path": "/Users/jowinjosephraju/SOAR_AUTO/output/uploaded_scenario.log",
+  "source_type": "apache_combined",
+  "status": "completed",
+  "finished_at": "2026-12-28T18:11:13.648633+00:00",
+  "lines_read": 8,
+  "blank_lines": 0,
+  "parse_failed": 0,
+  "mapping_failed": 0,
+  "validator_error": 0,
+  "invalid": 0,
+  "valid": 8,
+  "partial_normalized": 0,
+  "non_standard_method": 0,
+  "saved_counts": {
+    "valid": 8,
+    "invalid": 0,
+    "parse_failed": 0
+  },
+  "db_path": "/Users/jowinjosephraju/SOAR_AUTO/output/maestro.db",
+  "correlation": {
+    "run_id": "20261228T181113_c41ddede57574306afbb52b67d0caa33",
+    "cases_created": 3,
+    "unique_source_ips": 3,
+    "severity_counts": {
+      "medium": 1,
+      "critical": 1,
+      "benign": 1
+    },
+    "top_cases": [
+      {
+        "case_id": "CASE-20261228T181113-203.0.113.42-001",
+        "src_ip": "203.0.113.42",
+        "severity": "critical",
+        "risk_score": 85.0,
+        "event_count": 3,
+        "signals": [
+          "known_scanner_ua:1",
+          "suspicious_paths:3",
+          "risky_http_methods:DELETE",
+          "server_5xx:2"
+        ]
+      },
+      {
+        "case_id": "CASE-20261228T181113-198.51.100.77-001",
+        "src_ip": "198.51.100.77",
+        "severity": "medium",
+        "risk_score": 40.0,
+        "event_count": 4,
+        "signals": [
+          "suspicious_paths:3",
+          "elevated_4xx:4"
+        ]
+      },
+      {
+        "case_id": "CASE-20261228T181113-__1-001",
+        "src_ip": "::1",
+        "severity": "benign",
+        "risk_score": 0.0,
+        "event_count": 1,
+        "signals": [
+          "internal_safe_ip"
+        ]
+      }
+    ]
+  },
+  "error": null
+}

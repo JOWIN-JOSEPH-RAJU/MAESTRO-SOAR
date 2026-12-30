@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MAESTRO — SOC Multi-Agent SOAR Dashboard</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --panel: #121a2e;
+    --panel-alt: #18233d;
+    --border: #253352;
+    --text: #e6edf7;
+    --muted: #8ea0c0;
+    --accent: #4f8cff;
+    --accent-soft: rgba(79,140,255,.15);
+    --green: #22c55e;
+    --yellow: #f59e0b;
+    --orange: #fb923c;
+    --red: #ef4444;
+    --purple: #a78bfa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    min-height: 100vh;
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--border);
+    background: #0e1528;
+    position: sticky; top: 0; z-index: 20;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    display: grid; place-items: center; font-weight: 800; font-size: 16px;
+  }
+  .brand h1 { font-size: 17px; letter-spacing: .4px; }
+  .brand p { font-size: 11px; color: var(--muted); }
+  .header-right { display: flex; align-items: center; gap: 10px; }
+  .pill {
+    font-size: 11px; padding: 4px 10px; border-radius: 999px;
+    background: var(--panel-alt); border: 1px solid var(--border); color: var(--muted);
+  }
+  .pill strong { color: var(--text); }
+  nav {
+    display: flex; gap: 6px; padding: 10px 24px;
+    border-bottom: 1px solid var(--border); background: #0d1424;
+  }
+  .tab-btn {
+    background: transparent; color: var(--muted); border: 1px solid transparent;
+    padding: 7px 14px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600;
+  }
+  .tab-btn:hover { color: var(--text); background: var(--panel); }
+  .tab-btn.active { color: #fff; background: var(--accent-soft); border-color: rgba(79,140,255,.45); }
+  main { padding: 20px 24px; max-width: 1500px; margin: 0 auto; }
+  .kpis {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px; margin-bottom: 18px;
+  }
+  .kpi {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .kpi .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+  .kpi .value { font-size: 26px; font-weight: 700; margin-top: 4px; }
+  .kpi .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .grid-2 { display: grid; grid-template-columns: 400px 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 1024px) { .grid-2 { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    overflow: hidden;
+  }
+  .card-head {
+    padding: 12px 16px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: rgba(255,255,255,.015);
+  }
+  .card-head h2 { font-size: 14px; font-weight: 600; }
+  .card-body { padding: 14px 16px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+  select, input, textarea {
+    background: var(--panel-alt); color: var(--text); border: 1px solid var(--border);
+    border-radius: 7px; padding: 6px 10px; font-size: 12px; font-family: inherit;
+  }
+  textarea { width: 100%; min-height: 110px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  button.btn {
+    background: var(--accent); color: #fff; border: none; border-radius: 7px;
+    padding: 7px 13px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  button.btn:hover { filter: brightness(1.1); }
+  button.btn-green { background: #16a34a; }
+  button.btn-red { background: #dc2626; }
+  button.btn-amber { background: #d97706; }
+  button.btn-ghost { background: var(--panel-alt); border: 1px solid var(--border); color: var(--text); }
+  .case-list { max-height: 680px; overflow-y: auto; }
+  .case-item {
+    padding: 12px 14px; border-bottom: 1px solid var(--border); cursor: pointer;
+    transition: background .12s;
+  }
+  .case-item:hover { background: var(--panel-alt); }
+  .case-item.selected { background: var(--accent-soft); border-left: 3px solid var(--accent); }
+  .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .ip { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; font-size: 13px; }
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 999px;
+    font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px;
+  }
+  .b-critical { background: rgba(239,68,68,.2); color: #fca5a5; border: 1px solid rgba(239,68,68,.4); }
+  .b-high { background: rgba(251,146,60,.2); color: #fdba74; border: 1px solid rgba(251,146,60,.4); }
+  .b-medium { background: rgba(245,158,11,.2); color: #fcd34d; border: 1px solid rgba(245,158,11,.4); }
+  .b-low { background: rgba(79,140,255,.18); color: #93c5fd; border: 1px solid rgba(79,140,255,.35); }
+  .b-benign { background: rgba(34,197,94,.16); color: #86efac; border: 1px solid rgba(34,197,94,.35); }
+  .b-permitted { background: rgba(34,197,94,.18); color: #86efac; }
+  .b-approval { background: rgba(245,158,11,.2); color: #fcd34d; }
+  .b-blocked { background: rgba(239,68,68,.2); color: #fca5a5; }
+  .meta-line { font-size: 11px; color: var(--muted); margin-top: 5px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .slm-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
+  @media (max-width: 900px) { .slm-grid { grid-template-columns: 1fr; } }
+  .slm-card {
+    background: var(--panel-alt); border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+  }
+  .slm-card h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: #c7d6f2; }
+  .slm-card p { font-size: 12.5px; margin-top: 6px; color: var(--text); }
+  .slm-card .tiny { font-size: 11px; color: var(--muted); margin-top: 6px; }
+  .bar { height: 6px; border-radius: 99px; background: #0d1424; overflow: hidden; margin-top: 6px; }
+  .bar > span { display: block; height: 100%; background: var(--accent); }
+  .section { margin-top: 16px; }
+  .section-title { font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); margin-bottom: 8px; font-weight: 700; }
+  .box {
+    background: var(--panel-alt); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+    font-size: 13px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .chip {
+    font-size: 11px; background: #0f172a; border: 1px solid var(--border);
+    padding: 2px 8px; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .action-panel {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+  th { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; background: rgba(255,255,255,.02); }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; }
+  .hidden { display: none !important; }
+  .raw-log {
+    background: #090e1c; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #b8c7e0;
+    overflow-x: auto; margin-top: 6px; white-space: pre-wrap; word-break: break-all;
+  }
+  .toast {
+    position: fixed; bottom: 18px; right: 22px; background: #1e293b; border: 1px solid var(--accent);
+    color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 13px; z-index: 50;
+    box-shadow: 0 8px 24px rgba(0,0,0,.45);
+  }
+  .bar-chart { display: flex; flex-direction: column; gap: 8px; }
+  .bc-row { display: grid; grid-template-columns: 170px 1fr 56px; gap: 10px; align-items: center; font-size: 12px; }
+  .bc-track { height: 10px; background: #0c1324; border-radius: 99px; overflow: hidden; }
+  .bc-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #8b5cf6); border-radius: 99px; }
+  .empty { padding: 36px; text-align: center; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">M</div>
+    <div>
+      <h1>MAESTRO SOC Dashboard</h1>
+      <p>Multi-Agent Enhanced Security Threat Response Orchestration (4 SLMs + RAG + Policy + SOAR)</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <span class="pill">Engine: <strong id="llmInfo">loading...</strong></span>
+    <button class="btn btn-ghost" onclick="refreshAll()">Refresh</button>
+  </div>
+</header>
+
+<nav>
+  <button class="tab-btn active" data-tab="cases" onclick="switchTab('cases')">Incidents &amp; Agents</button>
+  <button class="tab-btn" data-tab="enforcement" onclick="switchTab('enforcement')">SOAR Enforcement &amp; Audit</button>
+  <button class="tab-btn" data-tab="replay" onclick="switchTab('replay')">Run Attack Scenario</button>
+  <button class="tab-btn" data-tab="metrics" onclick="switchTab('metrics')">Evaluation Metrics</button>
+</nav>
+
+<main>
+  <div class="kpis" id="kpiRow"></div>
+
+  <!-- TAB 1: CASES -->
+  <section id="tab-cases">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <h2>Correlated Incident Queue</h2>
+          <span class="pill" id="caseCountBadge">0</span>
+        </div>
+        <div class="filters">
+          <select id="fAnalyzed" onchange="loadCases()">
+            <option value="1">Analyzed by MAESTRO</option>
+            <option value="0">All Correlated Cases</option>
+          </select>
+          <select id="fSeverity" onchange="loadCases()">
+            <option value="">All Severities</option>
+            <option value="critical">Critical</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+            <option value="benign">Benign</option>
+          </select>
+          <select id="fStatus" onchange="loadCases()">
+            <option value="">All Statuses</option>
+            <option value="awaiting_approval">Awaiting Approval</option>
+            <option value="contained">Contained</option>
+            <option value="isolated">Isolated</option>
+            <option value="mitigated">Mitigated</option>
+            <option value="escalated">Escalated</option>
+            <option value="blocked_by_policy">Blocked by Policy</option>
+            <option value="rejected">Rejected</option>
+            <option value="monitored">Monitored</option>
+          </select>
+        </div>
+        <div class="case-list" id="caseList"></div>
+      </div>
+
+      <div class="card" id="caseDetailCard">
+        <div class="empty">Select an incident case from the queue to inspect all 4 SLM findings, RAG citations, policy checks, and execute/approve SOAR actions.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: ENFORCEMENT & AUDIT -->
+  <section id="tab-enforcement" class="hidden">
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-head">
+        <h2>Active SOAR Enforcement State (Blocked IPs / Isolated Endpoints / Disabled Accounts)</h2>
+      </div>
+      <div class="card-body" id="enforcementTable"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>SOAR Execution Audit Trail</h2></div>
+      <div class="card-body" id="auditTable"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: RUN SCENARIO -->
+  <section id="tab-replay" class="hidden">
+    <div class="card">
+      <div class="card-head"><h2>Ingest Logs &amp; Run MAESTRO Pipeline</h2></div>
+      <div class="card-body" style="display:grid; gap:14px;">
+        <div>
+          <label class="section-title" style="display:block;">Option A — Re-analyze Existing Database Run</label>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <select id="analyzeRunId"></select>
+            <input type="number" id="analyzeMinRisk" value="40" min="0" max="100" style="width:110px;" placeholder="Min risk" />
+            <input type="number" id="analyzeLimit" value="35" min="1" max="200" style="width:110px;" placeholder="Max cases" />
+            <button class="btn" onclick="triggerAnalyze()">Run 4 SLMs + Orchestrator + SOAR</button>
+          </div>
+        </div>
+        <hr style="border:none; border-top:1px solid var(--border);" />
+        <div>
+          <label class="section-title" style="display:block;">Option B — Replay a Dataset File</label>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <select id="logFileSelect"></select>
+            <button class="btn btn-amber" onclick="triggerIngestFile()">Ingest + Correlate + Analyze</button>
+          </div>
+        </div>
+        <hr style="border:none; border-top:1px solid var(--border);" />
+        <div>
+          <label class="section-title" style="display:block;">Option C — Paste Raw Apache Attack Logs (Live Demo)</label>
+          <textarea id="rawLogsInput" placeholder='Paste Apache Combined log lines here, e.g.&#10;203.0.113.55 - - [28/Dec/2026:12:00:01 +0530] "GET /wp-login.php HTTP/1.1" 401 320 "-" "sqlmap/1.7"'></textarea>
+          <div style="margin-top:8px;">
+            <button class="btn btn-green" onclick="triggerRawScenario()">Simulate Attack Scenario</button>
+            <button class="btn btn-ghost" onclick="fillDemoAttack()">Load Sample Attack Lines</button>
+          </div>
+        </div>
+        <div id="scenarioResult" class="raw-log hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: METRICS -->
+  <section id="tab-metrics" class="hidden">
+    <div class="slm-grid" id="metricsGrid"></div>
+  </section>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+let overviewData = null;
+let selectedCaseId = null;
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.remove("hidden");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.add("hidden"), 3400);
+}
+
+function switchTab(name) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+  ["cases","enforcement","replay","metrics"].forEach(t => {
+    document.getElementById("tab-" + t).classList.toggle("hidden", t !== name);
+  });
+  if (name === "enforcement") loadEnforcement();
+  if (name === "metrics") renderMetrics();
+}
+
+function sevBadge(s) {
+  return `<span class="badge b-${esc(s || 'low')}">${esc(s || 'unknown')}</span>`;
+}
+
+function verdictBadge(v) {
+  if (!v) return "";
+  const cls = v === "execution_permitted" ? "b-permitted" : (v === "approval_required" ? "b-approval" : "b-blocked");
+  return `<span class="badge ${cls}">${esc(v.replace(/_/g, " "))}</span>`;
+}
+
+async function api(url, opts) {
+  const res = await fetch(url, opts);
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || "Request failed");
+  return data;
+}
+
+async function loadOverview() {
+  overviewData = await api("/api/overview");
+  document.getElementById("llmInfo").textContent = `${overviewData.llm_provider} (${overviewData.llm_model})`;
+
+  const t = overviewData.totals;
+  const sc = overviewData.severity_counts;
+  const st = overviewData.case_status_counts;
+  const parseRate = t.events ? ((t.valid_events / t.events) * 100).toFixed(1) + "%" : "—";
+
+  document.getElementById("kpiRow").innerHTML = `
+    <div class="kpi"><div class="label">OCSF Events</div><div class="value">${t.events.toLocaleString()}</div><div class="sub">${parseRate} schema-valid</div></div>
+    <div class="kpi"><div class="label">Correlated Cases</div><div class="value">${t.cases.toLocaleString()}</div><div class="sub">${t.analyzed_cases} analyzed by agents</div></div>
+    <div class="kpi"><div class="label">Critical / High</div><div class="value" style="color:var(--red)">${(sc.critical||0)} / ${(sc.high||0)}</div><div class="sub">Across all runs</div></div>
+    <div class="kpi"><div class="label">Awaiting Approval</div><div class="value" style="color:var(--yellow)">${st.awaiting_approval||0}</div><div class="sub">Analyst HITL queue</div></div>
+    <div class="kpi"><div class="label">Auto-Contained</div><div class="value" style="color:var(--green)">${(st.contained||0)+(st.mitigated||0)+(st.isolated||0)}</div><div class="sub">Blocked / mitigated / isolated</div></div>
+    <div class="kpi"><div class="label">Active Enforcements</div><div class="value" style="color:var(--purple)">${t.active_enforcements}</div><div class="sub">Live SOAR rules</div></div>
+  `;
+
+  const runSel = document.getElementById("analyzeRunId");
+  runSel.innerHTML = overviewData.runs.map(r =>
+    `<option value="${esc(r.run_id)}">${esc(r.run_id.slice(0,15))} — ${esc(r.source_path.split("/").pop())} (${r.counts.valid||0} events)</option>`
+  ).join("");
+
+  const logSel = document.getElementById("logFileSelect");
+  logSel.innerHTML = overviewData.available_logs.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
+}
+
+async function loadCases() {
+  const analyzed = document.getElementById("fAnalyzed").value;
+  const sev = document.getElementById("fSeverity").value;
+  const status = document.getElementById("fStatus").value;
+  const data = await api(`/api/cases?analyzed=${analyzed}&severity=${sev}&status=${status}&limit=120`);
+  const list = document.getElementById("caseList");
+  document.getElementById("caseCountBadge").textContent = data.cases.length;
+
+  if (!data.cases.length) {
+    list.innerHTML = `<div class="empty">No matching cases. Try switching filter to "All Correlated Cases" or run analysis.</div>`;
+    return;
+  }
+
+  list.innerHTML = data.cases.map(c => `
+    <div class="case-item ${c.case_id === selectedCaseId ? 'selected' : ''}" onclick="selectCase('${esc(c.case_id)}')">
+      <div class="row-between">
+        <span class="ip">${esc(c.src_ip)}</span>
+        ${sevBadge(c.severity)}
+      </div>
+      <div class="meta-line">
+        <span>Risk <strong>${c.risk_score}</strong></span>
+        <span>${c.event_count} events</span>
+        <span>Status: <strong>${esc(c.status.replace(/_/g," "))}</strong></span>
+      </div>
+      <div class="meta-line">
+        ${c.proposed_action ? `<span>Action: <strong style="color:#93c5fd">${esc(c.proposed_action)}</strong></span>` : ''}
+        ${verdictBadge(c.policy_verdict)}
+      </div>
+    </div>
+  `).join("");
+
+  if (!selectedCaseId || !data.cases.some(c => c.case_id === selectedCaseId)) {
+    selectCase(data.cases[0].case_id);
+  }
+}
+
+async function selectCase(caseId) {
+  selectedCaseId = caseId;
+  document.querySelectorAll(".case-item").forEach(el => {
+    el.classList.toggle("selected", el.getAttribute("onclick")?.includes(caseId));
+  });
+  const c = await api(`/api/cases/${encodeURIComponent(caseId)}`);
+  const dec = c.decisions?.[c.decisions.length - 1];
+  const pol = c.policy_checks?.[c.policy_checks.length - 1];
+  const f = c.features || {};
+
+  const slmHtml = c.slm_findings.length ? c.slm_findings.map(s => `
+    <div class="slm-card">
+      <div class="row-between">
+        <h3>${esc(s.agent_name.replace(/_/g," "))}</h3>
+        ${sevBadge(s.severity)}
+      </div>
+      <p>${esc(s.finding)}</p>
+      <div class="bar"><span style="width:${Math.round(s.confidence*100)}%"></span></div>
+      <div class="tiny">
+        Label: <strong>${esc(s.label)}</strong> · Conf: <strong>${(s.confidence*100).toFixed(0)}%</strong> · ${s.latency_ms} ms<br/>
+        Model: ${esc(s.model_name)}<br/>
+        Uncertainty: ${esc(s.uncertainty || "—")}
+      </div>
+    </div>
+  `).join("") : `<div class="empty">Not analyzed by SLMs yet. Open "Run Attack Scenario" tab to analyze.</div>`;
+
+  const ragHtml = dec ? `
+    <div class="chips">
+      ${(dec.rag_refs||[]).map(r => `<span class="chip" title="${esc(r.title)}">${esc(r.id)} (${r.score})</span>`).join("")}
+      ${(dec.retrieval_gaps||[]).map(g => `<span class="chip" style="border-color:rgba(245,158,11,.5);color:#fcd34d">gap: ${esc(g)}</span>`).join("")}
+    </div>
+  ` : "";
+
+  const sampleLogs = (f.sample_events||[]).slice(0, 5).map(e =>
+    `<div class="raw-log">[${esc(e.record_id)}] ${esc(e.raw)}</div>`
+  ).join("");
+
+  const actionControls = dec ? `
+    <div class="action-panel">
+      <button class="btn btn-green" onclick="submitDecision('${esc(c.case_id)}','approve')">Approve &amp; Execute</button>
+      <button class="btn btn-red" onclick="submitDecision('${esc(c.case_id)}','reject')">Reject</button>
+      <select id="modAction">
+        <option value="block_ip">block_ip</option>
+        <option value="rate_limit_ip">rate_limit_ip</option>
+        <option value="isolate_endpoint">isolate_endpoint</option>
+        <option value="disable_account">disable_account</option>
+        <option value="alert_escalate">alert_escalate</option>
+        <option value="monitor">monitor</option>
+      </select>
+      <button class="btn btn-amber" onclick="submitDecision('${esc(c.case_id)}','modify')">Modify &amp; Revalidate</button>
+    </div>
+  ` : "";
+
+  document.getElementById("caseDetailCard").innerHTML = `
+    <div class="card-head">
+      <div>
+        <h2 class="mono">${esc(c.case_id)}</h2>
+        <div class="meta-line" style="margin-top:2px;">
+          <span>Source IP: <strong class="ip">${esc(c.src_ip)}</strong></span>
+          <span>Window: ${esc((f.window_start||"").slice(0,19))}Z</span>
+          <span>${c.event_count} events (${f.requests_per_min||0} rpm)</span>
+          <span>Status: <strong>${esc(c.status)}</strong></span>
+        </div>
+      </div>
+      ${sevBadge(c.severity)}
+    </div>
+    <div class="card-body">
+      <div class="chips">${(c.signals||[]).map(s => `<span class="chip">${esc(s)}</span>`).join("")}</div>
+
+      <div class="section">
+        <div class="section-title">Specialist SLM Findings (4 Agents)</div>
+        <div class="slm-grid">${slmHtml}</div>
+      </div>
+
+      ${dec ? `
+      <div class="section">
+        <div class="section-title">LLM Orchestrator Hypothesis &amp; RAG Grounding</div>
+        <div class="box">
+          <p><strong>Hypothesis:</strong> ${esc(dec.hypothesis)}</p>
+          <p style="margin-top:6px;"><strong>Proposed Action:</strong> <span class="chip" style="color:#93c5fd">${esc(dec.proposed_action)}</span> → <span class="mono">${esc(dec.target_type)}:${esc(dec.target_value)}</span> (conf ${(dec.confidence*100).toFixed(0)}%)</p>
+          <p style="margin-top:6px;color:var(--muted);font-size:12px;">${esc(dec.rationale)}</p>
+          ${ragHtml}
+        </div>
+      </div>` : ""}
+
+      ${pol ? `
+      <div class="section">
+        <div class="section-title">Deterministic Policy &amp; Evidence Validation</div>
+        <div class="box">
+          <div class="row-between">
+            <div>Verdict: ${verdictBadge(pol.verdict)}</div>
+            <span class="mono" style="color:var(--muted)">Policy Check #${pol.id}</span>
+          </div>
+          <ul style="margin:8px 0 0 18px;font-size:12.5px;color:var(--muted);">
+            ${(pol.reasons||[]).map(r => `<li>${esc(r)}</li>`).join("")}
+          </ul>
+          ${actionControls}
+        </div>
+      </div>` : ""}
+
+      ${c.soar_actions?.length ? `
+      <div class="section">
+        <div class="section-title">Executed SOAR Actions</div>
+        <table>
+          <thead><tr><th>Action</th><th>Target</th><th>Status</th><th>Outcome</th><th>By</th></tr></thead>
+          <tbody>
+            ${c.soar_actions.map(a => `
+              <tr>
+                <td class="mono">${esc(a.action_type)}</td>
+                <td class="mono">${esc(a.target_value)}</td>
+                <td>${esc(a.status)}</td>
+                <td>${esc(a.outcome_message)}</td>
+                <td class="mono">${esc(a.executed_by)}</td>
+              </tr>`).join("")}
+          </tbody>
+        </table>
+      </div>` : ""}
+
+      <div class="section">
+        <div class="section-title">Sample Correlated OCSF Evidence Records</div>
+        ${sampleLogs || `<div class="meta-line">No sample events stored.</div>`}
+      </div>
+    </div>
+  `;
+}
+
+async function submitDecision(caseId, action) {
+  const payload = { analyst_action: action };
+  if (action === "modify") {
+    payload.modified_action = document.getElementById("modAction").value;
+    payload.notes = `Analyst changed action to ${payload.modified_action}`;
+  }
+  try {
+    const res = await api(`/api/cases/${encodeURIComponent(caseId)}/decision`, {
+      method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify(payload)
+    });
+    showToast(`Case updated: ${res.status}`);
+    await refreshAll();
+    selectCase(caseId);
+  } catch (e) {
+    showToast("Error: " + e.message);
+  }
+}
+
+async function loadEnforcement() {
+  const data = await api("/api/enforcement");
+  document.getElementById("enforcementTable").innerHTML = data.enforcement_state.length ? `
+    <table>
+      <thead><tr><th>Type</th><th>Target Entity</th><th>Action</th><th>Status</th><th>Case</th><th>Updated</th><th></th></tr></thead>
+      <tbody>
+        ${data.enforcement_state.map(e => `
+          <tr>
+            <td>${esc(e.entity_type)}</td>
+            <td class="mono">${esc(e.entity_value)}</td>
+            <td class="mono">${esc(e.action_type)}</td>
+            <td><span class="badge ${e.status==='active'?'b-critical':'b-benign'}">${esc(e.status)}</span></td>
+            <td class="mono">${esc(e.case_id||"")}</td>
+            <td class="mono">${esc((e.updated_at||"").slice(0,19))}Z</td>
+            <td>${e.status==='active' ? `<button class="btn btn-ghost" onclick="revokeEnf('${esc(e.entity_type)}','${esc(e.entity_value)}','${esc(e.action_type)}')">Revoke</button>` : ''}</td>
+          </tr>`).join("")}
+      </tbody>
+    </table>` : `<div class="empty">No active enforcement rules yet.</div>`;
+
+  document.getElementById("auditTable").innerHTML = data.audit_log.length ? `
+    <table>
+      <thead><tr><th>Time</th><th>Case</th><th>Action</th><th>Target</th><th>Status</th><th>Outcome</th><th>Actor</th></tr></thead>
+      <tbody>
+        ${data.audit_log.map(a => `
+          <tr>
+            <td class="mono">${esc((a.created_at||"").slice(0,19))}Z</td>
+            <td class="mono">${esc(a.case_id)}</td>
+            <td class="mono">${esc(a.action_type)}</td>
+            <td class="mono">${esc(a.target_value)}</td>
+            <td>${esc(a.status)}</td>
+            <td>${esc(a.outcome_message)}</td>
+            <td class="mono">${esc(a.executed_by)}</td>
+          </tr>`).join("")}
+      </tbody>
+    </table>` : `<div class="empty">Audit trail is empty.</div>`;
+}
+
+async function revokeEnf(et, ev, at) {
+  await api("/api/enforcement/revoke", {
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({ entity_type: et, entity_value: ev, action_type: at })
+  });
+  showToast(`Revoked ${at} on ${ev}`);
+  await loadOverview();
+  await loadEnforcement();
+}
+
+async function triggerAnalyze() {
+  const res = await api("/api/analyze", {
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({
+      run_id: document.getElementById("analyzeRunId").value,
+      min_risk: Number(document.getElementById("analyzeMinRisk").value || 40),
+      limit: Number(document.getElementById("analyzeLimit").value || 35),
+    })
+  });
+  const out = document.getElementById("scenarioResult");
+  out.textContent = JSON.stringify(res, null, 2);
+  out.classList.remove("hidden");
+  showToast(`Analyzed ${res.cases_analyzed} cases`);
+  await refreshAll();
+}
+
+async function triggerIngestFile() {
+  const res = await api("/api/ingest-and-analyze", {
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({ log_file: document.getElementById("logFileSelect").value, min_risk: 40, limit: 35 })
+  });
+  const out = document.getElementById("scenarioResult");
+  out.textContent = JSON.stringify(res, null, 2);
+  out.classList.remove("hidden");
+  showToast(`Ingested & analyzed ${res.cases_analyzed} cases`);
+  await refreshAll();
+}
+
+function fillDemoAttack() {
+  document.getElementById("rawLogsInput").value = [
+    '203.0.113.42 - - [28/Dec/2026:12:00:01 +0530] "GET /.env HTTP/1.1" 404 180 "-" "sqlmap/1.7"',
+    '203.0.113.42 - - [28/Dec/2026:12:00:02 +0530] "GET /../../etc/passwd HTTP/1.1" 500 512 "-" "sqlmap/1.7"',
+    '203.0.113.42 - - [28/Dec/2026:12:00:03 +0530] "DELETE /admin/config.json HTTP/1.1" 500 220 "-" "sqlmap/1.7"',
+    '198.51.100.77 - - [28/Dec/2026:12:00:05 +0530] "POST /wp-login.php HTTP/1.1" 401 320 "-" "Mozilla/5.0"',
+    '198.51.100.77 - - [28/Dec/2026:12:00:06 +0530] "POST /wp-login.php HTTP/1.1" 401 320 "-" "Mozilla/5.0"',
+    '198.51.100.77 - - [28/Dec/2026:12:00:07 +0530] "POST /admin/login.asp HTTP/1.1" 401 320 "-" "Mozilla/5.0"',
+    '198.51.100.77 - - [28/Dec/2026:12:00:08 +0530] "POST /login.cgi HTTP/1.1" 403 280 "-" "Mozilla/5.0"',
+    '::1 - - [28/Dec/2026:12:00:10 +0530] "OPTIONS * HTTP/1.0" 200 125 "-" "Apache/2.4.7 (internal dummy connection)"'
+  ].join("\n");
+}
+
+async function triggerRawScenario() {
+  const raw = document.getElementById("rawLogsInput").value;
+  if (!raw.trim()) return showToast("Paste some log lines first (or click Load Sample Attack Lines).");
+  const res = await api("/api/ingest-and-analyze", {
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({ raw_logs: raw, min_risk: 0, limit: 20 })
+  });
+  const out = document.getElementById("scenarioResult");
+  out.textContent = JSON.stringify(res, null, 2);
+  out.classList.remove("hidden");
+  showToast(`Scenario executed: ${res.auto_executed} auto, ${res.awaiting_approval} approval`);
+  await refreshAll();
+  switchTab("cases");
+}
+
+function renderBarCard(title, obj, unit = "") {
+  const entries = Object.entries(obj || {});
+  const max = Math.max(1, ...entries.map(e => Number(e[1])));
+  return `
+    <div class="card">
+      <div class="card-head"><h2>${esc(title)}</h2></div>
+      <div class="card-body">
+        ${entries.length ? `<div class="bar-chart">
+          ${entries.map(([k, v]) => `
+            <div class="bc-row">
+              <span class="mono">${esc(k)}</span>
+              <div class="bc-track"><div class="bc-fill" style="width:${(Number(v)/max)*100}%"></div></div>
+              <strong style="text-align:right">${esc(v)}${unit}</strong>
+            </div>`).join("")}
+        </div>` : `<div class="empty">No data yet.</div>`}
+      </div>
+    </div>`;
+}
+
+function renderMetrics() {
+  if (!overviewData) return;
+  document.getElementById("metricsGrid").innerHTML = [
+    renderBarCard("Severity Distribution (All Cases)", overviewData.severity_counts),
+    renderBarCard("SOAR Actions Executed", overviewData.soar_action_counts),
+    renderBarCard("Policy Verdicts", overviewData.policy_verdicts),
+    renderBarCard("Average SLM Latency", overviewData.slm_avg_latency_ms, " ms"),
+  ].join("");
+}
+
+async function refreshAll() {
+  await loadOverview();
+  await loadCases();
+}
+
+refreshAll();
+</script>
+</body>
+</html>

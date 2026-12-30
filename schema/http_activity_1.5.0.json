@@ -1,0 +1,4048 @@
+{
+  "$defs": {
+    "enrichment": {
+      "additionalProperties": false,
+      "properties": {
+        "created_time": {
+          "title": "Created Time",
+          "type": "integer"
+        },
+        "created_time_dt": {
+          "title": "Created Time",
+          "type": "string"
+        },
+        "data": {
+          "title": "Data"
+        },
+        "desc": {
+          "title": "Description",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "provider": {
+          "title": "Provider",
+          "type": "string"
+        },
+        "reputation": {
+          "$ref": "#/$defs/reputation",
+          "title": "Reputation Scores"
+        },
+        "short_desc": {
+          "title": "Short Description",
+          "type": "string"
+        },
+        "src_url": {
+          "title": "Source URL",
+          "type": "string"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "data",
+        "name",
+        "value"
+      ],
+      "title": "Enrichment",
+      "type": "object"
+    },
+    "ldap_person": {
+      "additionalProperties": false,
+      "properties": {
+        "cost_center": {
+          "title": "Cost Center",
+          "type": "string"
+        },
+        "created_time": {
+          "title": "Created Time",
+          "type": "integer"
+        },
+        "created_time_dt": {
+          "title": "Created Time",
+          "type": "string"
+        },
+        "deleted_time": {
+          "title": "Deleted Time",
+          "type": "integer"
+        },
+        "deleted_time_dt": {
+          "title": "Deleted Time",
+          "type": "string"
+        },
+        "display_name": {
+          "title": "Display Name",
+          "type": "string"
+        },
+        "email_addrs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Email Addresses",
+          "type": "array"
+        },
+        "employee_uid": {
+          "title": "Employee ID",
+          "type": "string"
+        },
+        "given_name": {
+          "title": "Given Name",
+          "type": "string"
+        },
+        "hire_time": {
+          "title": "Hire Time",
+          "type": "integer"
+        },
+        "hire_time_dt": {
+          "title": "Hire Time",
+          "type": "string"
+        },
+        "job_title": {
+          "title": "Job Title",
+          "type": "string"
+        },
+        "labels": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Labels",
+          "type": "array"
+        },
+        "last_login_time": {
+          "title": "Last Login",
+          "type": "integer"
+        },
+        "last_login_time_dt": {
+          "title": "Last Login",
+          "type": "string"
+        },
+        "ldap_cn": {
+          "title": "LDAP Common Name",
+          "type": "string"
+        },
+        "ldap_dn": {
+          "title": "LDAP Distinguished Name",
+          "type": "string"
+        },
+        "leave_time": {
+          "title": "Leave Time",
+          "type": "integer"
+        },
+        "leave_time_dt": {
+          "title": "Leave Time",
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/$defs/location",
+          "title": "Geo Location"
+        },
+        "manager": {
+          "$ref": "#/$defs/user",
+          "title": "Manager"
+        },
+        "modified_time": {
+          "title": "Modified Time",
+          "type": "integer"
+        },
+        "modified_time_dt": {
+          "title": "Modified Time",
+          "type": "string"
+        },
+        "office_location": {
+          "title": "Office Location",
+          "type": "string"
+        },
+        "phone_number": {
+          "title": "Telephone Number",
+          "type": "string"
+        },
+        "surname": {
+          "title": "Surname",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "$ref": "#/$defs/key_value_object"
+          },
+          "title": "Tags",
+          "type": "array"
+        }
+      },
+      "title": "LDAP Person",
+      "type": "object"
+    },
+    "device_hw_info": {
+      "additionalProperties": false,
+      "properties": {
+        "bios_date": {
+          "title": "BIOS Date",
+          "type": "string"
+        },
+        "bios_manufacturer": {
+          "title": "BIOS Manufacturer",
+          "type": "string"
+        },
+        "bios_ver": {
+          "title": "BIOS Version",
+          "type": "string"
+        },
+        "chassis": {
+          "title": "Chassis",
+          "type": "string"
+        },
+        "cpu_architecture": {
+          "title": "CPU Architecture",
+          "type": "string"
+        },
+        "cpu_architecture_id": {
+          "enum": [
+            3,
+            0,
+            1,
+            2,
+            99
+          ],
+          "title": "CPU Architecture ID",
+          "type": "integer"
+        },
+        "cpu_bits": {
+          "title": "CPU Bits",
+          "type": "integer"
+        },
+        "cpu_cores": {
+          "title": "CPU Cores",
+          "type": "integer"
+        },
+        "cpu_count": {
+          "title": "CPU Count",
+          "type": "integer"
+        },
+        "cpu_speed": {
+          "title": "Processor Speed",
+          "type": "integer"
+        },
+        "cpu_type": {
+          "title": "Processor Type",
+          "type": "string"
+        },
+        "desktop_display": {
+          "$ref": "#/$defs/display",
+          "title": "Desktop Display"
+        },
+        "keyboard_info": {
+          "$ref": "#/$defs/keyboard_info",
+          "title": "Keyboard Information"
+        },
+        "ram_size": {
+          "title": "RAM Size",
+          "type": "integer"
+        },
+        "serial_number": {
+          "title": "Serial Number",
+          "type": "string"
+        },
+        "uuid": {
+          "title": "UUID",
+          "type": "string"
+        },
+        "vendor_name": {
+          "title": "Vendor Name",
+          "type": "string"
+        }
+      },
+      "title": "Device Hardware Info",
+      "type": "object"
+    },
+    "network_proxy": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "svc_name"
+          ]
+        },
+        {
+          "required": [
+            "interface_uid"
+          ]
+        },
+        {
+          "required": [
+            "interface_name"
+          ]
+        },
+        {
+          "required": [
+            "instance_uid"
+          ]
+        },
+        {
+          "required": [
+            "uid"
+          ]
+        },
+        {
+          "required": [
+            "hostname"
+          ]
+        },
+        {
+          "required": [
+            "ip"
+          ]
+        },
+        {
+          "required": [
+            "domain"
+          ]
+        },
+        {
+          "required": [
+            "name"
+          ]
+        }
+      ],
+      "properties": {
+        "agent_list": {
+          "items": {
+            "$ref": "#/$defs/agent"
+          },
+          "title": "Agent List",
+          "type": "array"
+        },
+        "autonomous_system": {
+          "$ref": "#/$defs/autonomous_system",
+          "title": "Autonomous System"
+        },
+        "container": {
+          "$ref": "#/$defs/container",
+          "title": "Container"
+        },
+        "domain": {
+          "title": "Domain",
+          "type": "string"
+        },
+        "hostname": {
+          "title": "Hostname",
+          "type": "string"
+        },
+        "hw_info": {
+          "$ref": "#/$defs/device_hw_info",
+          "title": "Hardware Info"
+        },
+        "instance_uid": {
+          "title": "Instance ID",
+          "type": "string"
+        },
+        "interface_name": {
+          "title": "Network Interface Name",
+          "type": "string"
+        },
+        "interface_uid": {
+          "title": "Network Interface ID",
+          "type": "string"
+        },
+        "intermediate_ips": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Intermediate IP Addresses",
+          "type": "array"
+        },
+        "ip": {
+          "title": "IP Address",
+          "type": "string"
+        },
+        "isp": {
+          "title": "ISP Name",
+          "type": "string"
+        },
+        "isp_org": {
+          "title": "ISP Org",
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/$defs/location",
+          "title": "Geo Location"
+        },
+        "mac": {
+          "title": "MAC Address",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "namespace_pid": {
+          "title": "Namespace PID",
+          "type": "integer"
+        },
+        "os": {
+          "$ref": "#/$defs/os",
+          "title": "OS"
+        },
+        "owner": {
+          "$ref": "#/$defs/user",
+          "title": "Owner"
+        },
+        "port": {
+          "title": "Port",
+          "type": "integer"
+        },
+        "proxy_endpoint": {
+          "$ref": "#/$defs/network_proxy",
+          "title": "Proxy Endpoint"
+        },
+        "subnet_uid": {
+          "title": "Subnet UID",
+          "type": "string"
+        },
+        "svc_name": {
+          "title": "Service Name",
+          "type": "string"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "type_id": {
+          "enum": [
+            3,
+            6,
+            0,
+            1,
+            2,
+            99,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            15,
+            13
+          ],
+          "title": "Type ID",
+          "type": "integer"
+        },
+        "uid": {
+          "title": "Unique ID",
+          "type": "string"
+        },
+        "vlan_uid": {
+          "title": "VLAN",
+          "type": "string"
+        },
+        "vpc_uid": {
+          "title": "VPC UID",
+          "type": "string"
+        },
+        "zone": {
+          "title": "Network Zone",
+          "type": "string"
+        }
+      },
+      "title": "Network Proxy Endpoint",
+      "type": "object"
+    },
+    "data_classification": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "confidentiality_id"
+          ]
+        },
+        {
+          "required": [
+            "category_id"
+          ]
+        }
+      ],
+      "properties": {
+        "category": {
+          "title": "Category",
+          "type": "string"
+        },
+        "category_id": {
+          "enum": [
+            3,
+            6,
+            0,
+            1,
+            2,
+            99,
+            4,
+            5
+          ],
+          "title": "Category ID",
+          "type": "integer"
+        },
+        "classifier_details": {
+          "$ref": "#/$defs/classifier_details",
+          "title": "Classifier Details"
+        },
+        "confidentiality": {
+          "title": "Confidentiality",
+          "type": "string"
+        },
+        "confidentiality_id": {
+          "enum": [
+            3,
+            6,
+            0,
+            1,
+            2,
+            99,
+            4,
+            5
+          ],
+          "title": "Confidentiality ID",
+          "type": "integer"
+        },
+        "discovery_details": {
+          "items": {
+            "$ref": "#/$defs/discovery_details"
+          },
+          "title": "Discovery Details",
+          "type": "array"
+        },
+        "policy": {
+          "$ref": "#/$defs/policy",
+          "title": "Policy"
+        },
+        "size": {
+          "title": "Size",
+          "type": "integer"
+        },
+        "src_url": {
+          "title": "Source URL",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "status_details": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Status Details",
+          "type": "array"
+        },
+        "status_id": {
+          "enum": [
+            3,
+            0,
+            1,
+            2,
+            99
+          ],
+          "title": "Status ID",
+          "type": "integer"
+        },
+        "total": {
+          "title": "Total",
+          "type": "integer"
+        },
+        "uid": {
+          "title": "Unique ID",
+          "type": "string"
+        }
+      },
+      "title": "Data Classification",
+      "type": "object"
+    },
+    "http_response": {
+      "additionalProperties": false,
+      "properties": {
+        "body_length": {
+          "title": "Response Body Length",
+          "type": "integer"
+        },
+        "code": {
+          "title": "Response Code",
+          "type": "integer"
+        },
+        "content_type": {
+          "title": "HTTP Content Type",
+          "type": "string"
+        },
+        "http_headers": {
+          "items": {
+            "$ref": "#/$defs/http_header"
+          },
+          "title": "HTTP Headers",
+          "type": "array"
+        },
+        "latency": {
+          "title": "Latency",
+          "type": "integer"
+        },
+        "length": {
+          "title": "Response Length",
+          "type": "integer"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "title": "HTTP Response",
+      "type": "object"
+    },
+    "display": {
+      "additionalProperties": false,
+      "properties": {
+        "color_depth": {
+          "title": "Color Depth",
+          "type": "integer"
+        },
+        "physical_height": {
+          "title": "Physical Height",
+          "type": "integer"
+        },
+        "physical_orientation": {
+          "title": "Physical Orientation",
+          "type": "integer"
+        },
+        "physical_width": {
+          "title": "Physical Width",
+          "type": "integer"
+        },
+        "scale_factor": {
+          "title": "Scale Factor",
+          "type": "integer"
+        }
+      },
+      "title": "Display",
+      "type": "object"
+    },
+    "os": {
+      "additionalProperties": false,
+      "properties": {
+        "build": {
+          "title": "OS Build",
+          "type": "string"
+        },
+        "country": {
+          "title": "Country",
+          "type": "string"
+        },
+        "cpe_name": {
+          "title": "The product CPE identifier",
+          "type": "string"
+        },
+        "cpu_bits": {
+          "title": "CPU Bits",
+          "type": "integer"
+        },
+        "edition": {
+          "title": "OS Edition",
+          "type": "string"
+        },
+        "kernel_release": {
+          "title": "Kernel Release",
+          "type": "string"
+        },
+        "lang": {
+          "title": "Language",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "sp_name": {
+          "title": "OS Service Pack",
+          "type": "string"
+        },
+        "sp_ver": {
+          "title": "OS Service Pack Version",
+          "type": "integer"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "type_id": {
+          "enum": [
+            0,
+            99,
+            101,
+            100,
+            200,
+            201,
+            300,
+            301,
+            302,
+            400,
+            401,
+            402
+          ],
+          "title": "Type ID",
+          "type": "integer"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "type_id"
+      ],
+      "title": "Operating System (OS)",
+      "type": "object"
+    },
+    "discovery_details": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "title": "Count",
+          "type": "integer"
+        },
+        "occurrence_details": {
+          "$ref": "#/$defs/occurrence_details",
+          "title": "Occurrence Details"
+        },
+        "occurrences": {
+          "items": {
+            "$ref": "#/$defs/occurrence_details"
+          },
+          "title": "Occurrences",
+          "type": "array"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "title": "Discovery Details",
+      "type": "object"
+    },
+    "reputation": {
+      "additionalProperties": false,
+      "properties": {
+        "base_score": {
+          "title": "Reputation Score",
+          "type": "number"
+        },
+        "provider": {
+          "title": "Provider",
+          "type": "string"
+        },
+        "score": {
+          "title": "Reputation Score",
+          "type": "string"
+        },
+        "score_id": {
+          "enum": [
+            3,
+            6,
+            0,
+            1,
+            2,
+            99,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10
+          ],
+          "title": "Reputation Score ID",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "base_score",
+        "score_id"
+      ],
+      "title": "Reputation",
+      "type": "object"
+    },
+    "location": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "region"
+          ]
+        },
+        {
+          "required": [
+            "postal_code"
+          ]
+        },
+        {
+          "required": [
+            "country"
+          ]
+        },
+        {
+          "required": [
+            "city"
+          ]
+        }
+      ],
+      "properties": {
+        "aerial_height": {
+          "title": "Aerial Height",
+          "type": "string"
+        },
+        "city": {
+          "title": "City",
+          "type": "string"
+        },
+        "continent": {
+          "title": "Continent",
+          "type": "string"
+        },
+        "coordinates": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Coordinates",
+          "type": "array"
+        },
+        "country": {
+          "title": "Country",
+          "type": "string"
+        },
+        "desc": {
+          "title": "Description",
+          "type": "string"
+        },
+        "geodetic_altitude": {
+          "title": "Geodetic Altitude",
+          "type": "string"
+        },
+        "geodetic_vertical_accuracy": {
+          "title": "Geodetic Vertical Accuracy",
+          "type": "string"
+        },
+        "geohash": {
+          "title": "Geohash",
+          "type": "string"
+        },
+        "horizontal_accuracy": {
+          "title": "Horizontal Accuracy",
+          "type": "string"
+        },
+        "is_on_premises": {
+          "title": "On Premises",
+          "type": "boolean"
+        },
+        "isp": {
+          "title": "ISP Name",
+          "type": "string"
+        },
+        "lat": {
+          "title": "Latitude",
+          "type": "number"
+        },
+        "long": {
+          "title": "Longitude",
+          "type": "number"
+        },
+        "postal_code": {
+          "title": "Postal Code",
+          "type": "string"
+        },
+        "pressure_altitude": {
+          "title": "Pressure Altitude",
+          "type": "string"
+        },
+        "provider": {
+          "title": "Provider",
+          "type": "string"
+        },
+        "region": {
+          "title": "Region",
+          "type": "string"
+        }
+      },
+      "title": "Geo Location",
+      "type": "object"
+    },
+    "network_traffic": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "title": "Total Bytes",
+          "type": "integer"
+        },
+        "bytes_in": {
+          "title": "Bytes In",
+          "type": "integer"
+        },
+        "bytes_missed": {
+          "title": "Bytes Missed",
+          "type": "integer"
+        },
+        "bytes_out": {
+          "title": "Bytes Out",
+          "type": "integer"
+        },
+        "chunks": {
+          "title": "Chunks",
+          "type": "integer"
+        },
+        "chunks_in": {
+          "title": "Chunks In",
+          "type": "integer"
+        },
+        "chunks_out": {
+          "title": "Chunks Out",
+          "type": "integer"
+        },
+        "packets": {
+          "title": "Total Packets",
+          "type": "integer"
+        },
+        "packets_in": {
+          "title": "Packets In",
+          "type": "integer"
+        },
+        "packets_out": {
+          "title": "Packets Out",
+          "type": "integer"
+        }
+      },
+      "title": "Network Traffic",
+      "type": "object"
+    },
+    "keyboard_info": {
+      "additionalProperties": false,
+      "properties": {
+        "function_keys": {
+          "title": "Function Keys",
+          "type": "integer"
+        },
+        "ime": {
+          "title": "IME",
+          "type": "string"
+        },
+        "keyboard_layout": {
+          "title": "Keyboard Layout",
+          "type": "string"
+        },
+        "keyboard_subtype": {
+          "title": "Keyboard Subtype",
+          "type": "integer"
+        },
+        "keyboard_type": {
+          "title": "Keyboard Type",
+          "type": "string"
+        }
+      },
+      "title": "Keyboard Information",
+      "type": "object"
+    },
+    "certificate": {
+      "additionalProperties": false,
+      "properties": {
+        "created_time": {
+          "title": "Created Time",
+          "type": "integer"
+        },
+        "created_time_dt": {
+          "title": "Created Time",
+          "type": "string"
+        },
+        "expiration_time": {
+          "title": "Expiration Time",
+          "type": "integer"
+        },
+        "expiration_time_dt": {
+          "title": "Expiration Time",
+          "type": "string"
+        },
+        "fingerprints": {
+          "items": {
+            "$ref": "#/$defs/fingerprint"
+          },
+          "title": "Fingerprints",
+          "type": "array"
+        },
+        "is_self_signed": {
+          "title": "Certificate Self-Signed",
+          "type": "boolean"
+        },
+        "issuer": {
+          "title": "Issuer Distinguished Name",
+          "type": "string"
+        },
+        "sans": {
+          "items": {
+            "$ref": "#/$defs/san"
+          },
+          "title": "Subject Alternative Names",
+          "type": "array"
+        },
+        "serial_number": {
+          "title": "Certificate Serial Number",
+          "type": "string"
+        },
+        "subject": {
+          "title": "Subject Distinguished Name",
+          "type": "string"
+        },
+        "uid": {
+          "title": "Unique ID",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "issuer",
+        "serial_number"
+      ],
+      "title": "Digital Certificate",
+      "type": "object"
+    },
+    "account": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "uid"
+          ]
+        },
+        {
+          "required": [
+            "name"
+          ]
+        }
+      ],
+      "properties": {
+        "labels": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Labels",
+          "type": "array"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "$ref": "#/$defs/key_value_object"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "type_id": {
+          "enum": [
+            3,
+            6,
+            0,
+            1,
+            2,
+            99,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            15,
+            16,
+            17,
+            18,
+            13
+          ],
+          "title": "Type ID",
+          "type": "integer"
+        },
+        "uid": {
+          "title": "Unique ID",
+          "type": "string"
+        }
+      },
+      "title": "Account",
+      "type": "object"
+    },
+    "autonomous_system": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "number"
+          ]
+        },
+        {
+          "required": [
+            "name"
+          ]
+        }
+      ],
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "number": {
+          "title": "Number",
+          "type": "integer"
+        }
+      },
+      "title": "Autonomous System",
+      "type": "object"
+    },
+    "classifier_details": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "uid": {
+          "title": "Unique ID",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "Classifier Details",
+      "type": "object"
+    },
+    "session": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "title": "Count",
+          "type": "integer"
+        },
+        "created_time": {
+          "title": "Created Time",
+          "type": "integer"
+        },
+        "created_time_dt": {
+          "title": "Created Time",
+          "type": "string"
+        },
+        "credential_uid": {
+          "title": "User Credential ID",
+          "type": "string"
+        },
+        "expiration_reason": {
+          "title": "Expiration Reason",
+          "type": "string"
+        },
+        "expiration_time": {
+          "title": "Expiration Time",
+          "type": "integer"
+        },
+        "expiration_time_dt": {
+          "title": "Expiration Time",
+          "type": "string"
+        },
+        "is_mfa": {
+          "title": "Multi Factor Authentication",
+          "type": "boolean"
+        },
+        "is_remote": {
+          "title": "Remote",
+          "type": "boolean"
+        },
+        "is_vpn": {
+          "title": "VPN Session",
+          "type": "boolean"
+        },
+        "issuer": {
+          "title": "Issuer Details",
+          "type": "string"
+        },
+        "terminal": {
+          "title": "Terminal",
+          "type": "string"
+        },
+        "uid": {
+          "title": "Unique ID",
+          "type": "string"
+        },
+        "uid_alt": {
+          "title": "Alternate ID",
+          "type": "string"
+        },
+        "uuid": {
+          "title": "UUID",
+          "type": "string"
+        }
+      },
+      "title": "Session",
+      "type": "object"
+    },
+    "image": {
+      "additionalProperties": false,
+      "properties": {
+        "labels": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Labels",
+          "type": "array"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "tag": {
+          "title": "Image Tag",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "$ref": "#/$defs/key_value_object"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "uid": {
+          "title": "Unique ID",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uid"
+      ],
+      "title": "Image",
+      "type": "object"
+    },
+    "file": {
+      "additionalProperties": false,
+      "properties": {
+        "parent_folder": {
+          "title": "Parent Folder",
+          "type": "string"
+        },
+        "is_system": {
+          "title": "System",
+          "type": "boolean"
+        },
+        "xattributes": {
+          "$ref": "#/$defs/object",
+          "title": "Extended Attributes"
+        },
+        "data_classification": {
+          "$ref": "#/$defs/data_classification",
+          "title": "Data Classification"
+        },
+        "confidentiality_id": {
+          "enum": [
+            3,
+            6,
+            0,
+            1,
+            2,
+            99,
+            4,
+            5
+          ],
+          "title": "Confidentiality ID",
+          "type": "integer"
+        },
+        "uid": {
+          "title": "Unique ID",
+          "type": "string"
+        },
+        "accessor": {
+          "$ref": "#/$defs/user",
+          "title": "Accessor"
+        },
+        "modified_time": {
+          "title": "Modified Time",
+          "type": "integer"
+        },
+        "created_time_dt": {
+          "title": "Created Time",
+          "type": "string"
+        },
+        "creator": {
+          "$ref": "#/$defs/user",
+          "title": "Creator"
+        },
+        "ext": {
+          "title": "File Extension",
+          "type": "string"
+        },
+        "company_name": {
+          "title": "Company Name",
+          "type": "string"
+        },
+        "attributes": {
+          "title": "Attributes",
+          "type": "integer"
+        },
+        "desc": {
+          "title": "Description",
+          "type": "string"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "uri": {
+          "title": "File URI",
+          "type": "string"
+        },
+        "accessed_time_dt": {
+          "title": "Accessed Time",
+          "type": "string"
+        },
+        "is_deleted": {
+          "title": "Deleted",
+          "type": "boolean"
+        },
+        "confidentiality": {
+          "title": "Confidentiality",
+          "type": "string"
+        },
+        "drive_type": {
+          "title": "Drive Type",
+          "type": "string"
+        },
+        "created_time": {
+          "title": "Created Time",
+          "type": "integer"
+        },
+        "signature": {
+          "$ref": "#/$defs/digital_signature",
+          "title": "Digital Signature"
+        },
+        "is_encrypted": {
+          "title": "Encrypted",
+          "type": "boolean"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "accessed_time": {
+          "title": "Accessed Time",
+          "type": "integer"
+        },
+        "tags": {
+          "items": {
+            "$ref": "#/$defs/key_value_object"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "type_id": {
+          "enum": [
+            3,
+            6,
+            0,
+            1,
+            2,
+            99,
+            4,
+            5,
+            7
+          ],
+          "title": "Type ID",
+          "type": "integer"
+        },
+        "url": {
+          "$ref": "#/$defs/url",
+          "title": "URL"
+        },
+        "data_classifications": {
+          "items": {
+            "$ref": "#/$defs/data_classification"
+          },
+          "title": "Data Classification",
+          "type": "array"
+        },
+        "size": {
+          "title": "Size",
+          "type": "integer"
+        },
+        "owner": {
+          "$ref": "#/$defs/user",
+          "title": "Owner"
+        },
+        "internal_name": {
+          "title": "Internal Name",
+          "type": "string"
+        },
+        "hashes": {
+          "items": {
+            "$ref": "#/$defs/fingerprint"
+          },
+          "title": "Hashes",
+          "type": "array"
+        },
+        "drive_type_id": {
+          "enum": [
+            3,
+            0,
+            1,
+            2,
+            99,
+            4,
+            5
+          ],
+          "title": "Drive Type ID",
+          "type": "integer"
+        },
+        "modified_time_dt": {
+          "title": "Modified Time",
+          "type": "string"
+        },
+        "security_descriptor": {
+          "title": "Security Descriptor",
+          "type": "string"
+        },
+        "volume": {
+          "title": "Volume",
+          "type": "string"
+        },
+        "modifier": {
+          "$ref": "#/$defs/user",
+          "title": "Modifier"
+        },
+        "mime_type": {
+          "title": "MIME type",
+          "type": "string"
+        },
+        "encryption_details": {
+          "$ref": "#/$defs/encryption_details",
+          "title": "Encryption Details"
+        },
+        "storage_class": {
+          "title": "Storage Class",
+          "type": "string"
+        },
+        "product": {
+          "$ref": "#/$defs/product",
+          "title": "Product"
+        },
+        "is_public": {
+          "title": "Public",
+          "type": "boolean"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "type_id"
+      ],
+      "title": "File",
+      "type": "object"
+    },
+    "http_request": {
+      "additionalProperties": false,
+      "properties": {
+        "args": {
+          "title": "HTTP Arguments",
+          "type": "string"
+        },
+        "body_length": {
+          "title": "Request Body Length",
+          "type": "integer"
+        },
+        "http_headers": {
+          "items": {
+            "$ref": "#/$defs/http_header"
+          },
+          "title": "HTTP Headers",
+          "type": "array"
+        },
+        "http_method": {
+          "enum": [
+            "OPTIONS",
+            "GET",
+            "HEAD",
+            "POST",
+            "PUT",
+            "DELETE",
+            "TRACE",
+            "CONNECT"
+          ],
+          "title": "HTTP Method",
+          "type": "string"
+        },
+        "length": {
+          "title": "Request Length",
+          "type": "integer"
+        },
+        "referrer": {
+          "title": "HTTP Referrer",
+          "type": "string"
+        },
+        "uid": {
+          "title": "Unique ID",
+          "type": "string"
+        },
+        "url": {
+          "$ref": "#/$defs/url",
+          "title": "URL"
+        },
+        "user_agent": {
+          "title": "HTTP User-Agent",
+          "type": "string"
+        },
+        "version": {
+          "title": "HTTP Version",
+          "type": "string"
+        },
+        "x_forwarded_for": {
+          "items": {
+            "type": "string"
+          },
+          "title": "X-Forwarded-For",
+          "type": "array"
+        }
+      },
+      "title": "HTTP Request",
+      "type": "object"
+    },
+    "fingerprint": {
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": {
+          "title": "Algorithm",
+          "type": "string"
+        },
+        "algorithm_id": {
+          "enum": [
+            3,
+            6,
+            0,
+            1,
+            2,
+            99,
+            4,
+            5,
+            7
+          ],
+          "title": "Algorithm ID",
+          "type": "integer"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "algorithm_id",
+        "value"
+      ],
+      "title": "Fingerprint",
+      "type": "object"
+    },
+    "observable": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "reputation": {
+          "$ref": "#/$defs/reputation",
+          "title": "Reputation Scores"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "type_id": {
+          "enum": [
+            24,
+            34,
+            13,
+            43,
+            46,
+            5,
+            30,
+            37,
+            9,
+            27,
+            20,
+            1,
+            0,
+            42,
+            17,
+            2,
+            25,
+            33,
+            19,
+            16,
+            22,
+            45,
+            23,
+            18,
+            7,
+            4,
+            10,
+            36,
+            12,
+            28,
+            15,
+            11,
+            21,
+            40,
+            3,
+            32,
+            26,
+            44,
+            29,
+            31,
+            35,
+            14,
+            6,
+            38,
+            39,
+            99,
+            41,
+            8
+          ],
+          "title": "Type ID",
+          "type": "integer"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type_id"
+      ],
+      "title": "Observable",
+      "type": "object"
+    },
+    "http_header": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "value"
+      ],
+      "title": "HTTP Header",
+      "type": "object"
+    },
+    "network_interface": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "mac"
+          ]
+        },
+        {
+          "required": [
+            "hostname"
+          ]
+        },
+        {
+          "required": [
+            "ip"
+          ]
+        },
+        {
+          "required": [
+            "name"
+          ]
+        }
+      ],
+      "properties": {
+        "hostname": {
+          "title": "Hostname",
+          "type": "string"
+        },
+        "ip": {
+          "title": "IP Address",
+          "type": "string"
+        },
+        "mac": {
+          "title": "MAC Address",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "namespace": {
+          "title": "Namespace",
+          "type": "string"
+        },
+        "subnet_prefix": {
+          "title": "Subnet Prefix Length",
+          "type": "integer"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "type_id": {
+          "enum": [
+            3,
+            0,
+            1,
+            2,
+            99,
+            4
+          ],
+          "title": "Type ID",
+          "type": "integer"
+        },
+        "uid": {
+          "title": "Unique ID",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type_id"
+      ],
+      "title": "Network Interface",
+      "type": "object"
+    },
+    "user": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "account"
+          ]
+        },
+        {
+          "required": [
+            "uid"
+          ]
+        },
+        {
+          "required": [
+            "name"
+          ]
+        }
+      ],
+      "properties": {
+        "account": {
+          "$ref": "#/$defs/account",
+          "title": "Account"
+        },
+        "credential_uid": {
+          "title": "User Credential ID",
+          "type": "string"
+        },
+        "display_name": {
+          "title": "Display Name",
+          "type": "string"
+        },
+        "domain": {
+          "title": "Domain",
+          "type": "string"
+        },
+        "email_addr": {
+          "title": "Email Address",
+          "type": "string"
+        },
+        "forward_addr": {
+          "title": "Forwarding Address",
+          "type": "string"
+        },
+        "full_name": {
+          "title": "Full Name",
+          "type": "string"
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/$defs/group"
+          },
+          "title": "Groups",
+          "type": "array"
+        },
+        "has_mfa": {
+          "title": "MFA Assigned",
+          "type": "boolean"
+        },
+        "ldap_person": {
+          "$ref": "#/$defs/ldap_person",
+          "title": "LDAP Person"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "org": {
+          "$ref": "#/$defs/organization",
+          "title": "Organization"
+        },
+        "phone_number": {
+          "title": "Telephone Number",
+          "type": "string"
+        },
+        "risk_level": {
+          "title": "Risk Level",
+          "type": "string"
+        },
+        "risk_level_id": {
+          "enum": [
+            3,
+            0,
+            1,
+            2,
+            99,
+            4
+          ],
+          "title": "Risk Level ID",
+          "type": "integer"
+        },
+        "risk_score": {
+          "title": "Risk Score",
+          "type": "integer"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "type_id": {
+          "enum": [
+            3,
+            0,
+            1,
+            2,
+            99
+          ],
+          "title": "Type ID",
+          "type": "integer"
+        },
+        "uid": {
+          "title": "Unique ID",
+          "type": "string"
+        },
+        "uid_alt": {
+          "title": "Alternate ID",
+          "type": "string"
+        }
+      },
+      "title": "User",
+      "type": "object"
+    },
+    "san": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "type"
+      ],
+      "title": "Subject Alternative Name",
+      "type": "object"
+    },
+    "occurrence_details": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "start_line"
+          ]
+        },
+        {
+          "required": [
+            "row_number"
+          ]
+        },
+        {
+          "required": [
+            "record_index_in_array"
+          ]
+        },
+        {
+          "required": [
+            "page_number"
+          ]
+        },
+        {
+          "required": [
+            "json_path"
+          ]
+        },
+        {
+          "required": [
+            "column_number"
+          ]
+        },
+        {
+          "required": [
+            "column_name"
+          ]
+        },
+        {
+          "required": [
+            "cell_name"
+          ]
+        },
+        {
+          "required": [
+            "end_line"
+          ]
+        }
+      ],
+      "properties": {
+        "cell_name": {
+          "title": "Cell Name",
+          "type": "string"
+        },
+        "column_name": {
+          "title": "Column Name",
+          "type": "string"
+        },
+        "column_number": {
+          "title": "Column Number",
+          "type": "integer"
+        },
+        "end_line": {
+          "title": "End Line",
+          "type": "integer"
+        },
+        "json_path": {
+          "title": "JSON Path",
+          "type": "string"
+        },
+        "page_number": {
+          "title": "Page Number",
+          "type": "integer"
+        },
+        "record_index_in_array": {
+          "title": "Record Index in Array",
+          "type": "integer"
+        },
+        "row_number": {
+          "title": "Row Number",
+          "type": "integer"
+        },
+        "start_line": {
+          "title": "Start Line",
+          "type": "integer"
+        }
+      },
+      "title": "Occurrence Details",
+      "type": "object"
+    },
+    "transformation_info": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "uid"
+          ]
+        },
+        {
+          "required": [
+            "name"
+          ]
+        }
+      ],
+      "properties": {
+        "lang": {
+          "title": "Language",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "product": {
+          "$ref": "#/$defs/product",
+          "title": "Product"
+        },
+        "time": {
+          "title": "Event Time",
+          "type": "integer"
+        },
+        "time_dt": {
+          "title": "Event Time",
+          "type": "string"
+        },
+        "uid": {
+          "title": "Unique ID",
+          "type": "string"
+        },
+        "url_string": {
+          "title": "URL String",
+          "type": "string"
+        }
+      },
+      "title": "Transformation Info",
+      "type": "object"
+    },
+    "network_connection_info": {
+      "additionalProperties": false,
+      "properties": {
+        "boundary": {
+          "title": "Boundary",
+          "type": "string"
+        },
+        "boundary_id": {
+          "enum": [
+            3,
+            6,
+            0,
+            1,
+            2,
+            99,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "title": "Boundary ID",
+          "type": "integer"
+        },
+        "community_uid": {
+          "title": "Community ID",
+          "type": "string"
+        },
+        "direction": {
+          "title": "Direction",
+          "type": "string"
+        },
+        "direction_id": {
+          "enum": [
+            3,
+            0,
+            1,
+            2,
+            99
+          ],
+          "title": "Direction ID",
+          "type": "integer"
+        },
+        "flag_history": {
+          "title": "Connection Flag History",
+          "type": "string"
+        },
+        "protocol_name": {
+          "title": "Protocol Name",
+          "type": "string"
+        },
+        "protocol_num": {
+          "title": "Protocol Number",
+          "type": "integer"
+        },
+        "protocol_ver": {
+          "title": "IP Version",
+          "type": "string"
+        },
+        "protocol_ver_id": {
+          "enum": [
+            6,
+            0,
+            99,
+            4
+          ],
+          "title": "IP Version ID",
+          "type": "integer"
+        },
+        "session": {
+          "$ref": "#/$defs/session",
+          "title": "Session"
+        },
+        "tcp_flags": {
+          "title": "TCP Flags",
+          "type": "integer"
+        },
+        "uid": {
+          "title": "Connection UID",
+          "type": "string"
+        }
+      },
+      "required": [
+        "direction_id"
+      ],
+      "title": "Network Connection Information",
+      "type": "object"
+    },
+    "url": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "url_string"
+          ]
+        },
+        {
+          "required": [
+            "path"
+          ]
+        }
+      ],
+      "properties": {
+        "categories": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Website Categorization",
+          "type": "array"
+        },
+        "category_ids": {
+          "items": {
+            "enum": [
+              24,
+              34,
+              43,
+              95,
+              46,
+              5,
+              30,
+              37,
+              9,
+              107,
+              112,
+              60,
+              27,
+              108,
+              83,
+              50,
+              57,
+              20,
+              1,
+              0,
+              121,
+              98,
+              64,
+              61,
+              63,
+              17,
+              51,
+              25,
+              33,
+              16,
+              65,
+              85,
+              22,
+              45,
+              23,
+              92,
+              18,
+              7,
+              90,
+              4,
+              114,
+              106,
+              87,
+              58,
+              111,
+              49,
+              109,
+              96,
+              36,
+              84,
+              110,
+              47,
+              118,
+              93,
+              15,
+              66,
+              11,
+              21,
+              40,
+              3,
+              59,
+              56,
+              32,
+              26,
+              113,
+              88,
+              44,
+              29,
+              55,
+              103,
+              89,
+              101,
+              53,
+              71,
+              102,
+              31,
+              54,
+              35,
+              52,
+              67,
+              68,
+              97,
+              14,
+              6,
+              38,
+              86,
+              99
+            ],
+            "type": "integer"
+          },
+          "title": "Website Categorization IDs",
+          "type": "array"
+        },
+        "domain": {
+          "title": "Domain",
+          "type": "string"
+        },
+        "hostname": {
+          "title": "Hostname",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "port": {
+          "title": "Port",
+          "type": "integer"
+        },
+        "query_string": {
+          "title": "HTTP Query String",
+          "type": "string"
+        },
+        "resource_type": {
+          "title": "Resource Type",
+          "type": "string"
+        },
+        "scheme": {
+          "title": "Scheme",
+          "type": "string"
+        },
+        "subdomain": {
+          "title": "Subdomain",
+          "type": "string"
+        },
+        "url_string": {
+          "title": "URL String",
+          "type": "string"
+        }
+      },
+      "title": "Uniform Resource Locator",
+      "type": "object"
+    },
+    "object": {
+      "additionalProperties": true,
+      "properties": {},
+      "title": "Object",
+      "type": "object"
+    },
+    "extension": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "uid": {
+          "title": "Unique ID",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "uid",
+        "version"
+      ],
+      "title": "Schema Extension",
+      "type": "object"
+    },
+    "tls": {
+      "additionalProperties": false,
+      "properties": {
+        "alert": {
+          "title": "Client TLS Alert",
+          "type": "integer"
+        },
+        "certificate": {
+          "$ref": "#/$defs/certificate",
+          "title": "Certificate"
+        },
+        "certificate_chain": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Certificate Chain",
+          "type": "array"
+        },
+        "cipher": {
+          "title": "Cipher Suite",
+          "type": "string"
+        },
+        "client_ciphers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Client Cipher Suites",
+          "type": "array"
+        },
+        "extension_list": {
+          "items": {
+            "$ref": "#/$defs/tls_extension"
+          },
+          "title": "Extension List",
+          "type": "array"
+        },
+        "handshake_dur": {
+          "title": "Handshake Duration",
+          "type": "integer"
+        },
+        "ja3_hash": {
+          "$ref": "#/$defs/fingerprint",
+          "title": "JA3 Hash"
+        },
+        "ja3s_hash": {
+          "$ref": "#/$defs/fingerprint",
+          "title": "JA3S Hash"
+        },
+        "key_length": {
+          "title": "Key Length",
+          "type": "integer"
+        },
+        "sans": {
+          "items": {
+            "$ref": "#/$defs/san"
+          },
+          "title": "Subject Alternative Names",
+          "type": "array"
+        },
+        "server_ciphers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Server Cipher Suites",
+          "type": "array"
+        },
+        "sni": {
+          "title": "Server Name Indication",
+          "type": "string"
+        },
+        "tls_extension_list": {
+          "items": {
+            "$ref": "#/$defs/tls_extension"
+          },
+          "title": "TLS Extension List",
+          "type": "array"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version"
+      ],
+      "title": "Transport Layer Security (TLS)",
+      "type": "object"
+    },
+    "container": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "uid"
+          ]
+        },
+        {
+          "required": [
+            "name"
+          ]
+        }
+      ],
+      "properties": {
+        "hash": {
+          "$ref": "#/$defs/fingerprint",
+          "title": "Hash"
+        },
+        "image": {
+          "$ref": "#/$defs/image",
+          "title": "Image"
+        },
+        "labels": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Labels",
+          "type": "array"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "network_driver": {
+          "title": "Network Driver",
+          "type": "string"
+        },
+        "orchestrator": {
+          "title": "Orchestrator",
+          "type": "string"
+        },
+        "pod_uuid": {
+          "title": "Pod UUID",
+          "type": "string"
+        },
+        "runtime": {
+          "title": "Runtime",
+          "type": "string"
+        },
+        "size": {
+          "title": "Size",
+          "type": "integer"
+        },
+        "tag": {
+          "title": "Image Tag",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "$ref": "#/$defs/key_value_object"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "uid": {
+          "title": "Unique ID",
+          "type": "string"
+        }
+      },
+      "title": "Container",
+      "type": "object"
+    },
+    "group": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "uid"
+          ]
+        },
+        {
+          "required": [
+            "name"
+          ]
+        }
+      ],
+      "properties": {
+        "desc": {
+          "title": "Description",
+          "type": "string"
+        },
+        "domain": {
+          "title": "Domain",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "privileges": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Privileges",
+          "type": "array"
+        },
+        "type": {
+          "title": "Account Type",
+          "type": "string"
+        },
+        "uid": {
+          "title": "Unique ID",
+          "type": "string"
+        }
+      },
+      "title": "Group",
+      "type": "object"
+    },
+    "device": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "uid"
+          ]
+        },
+        {
+          "required": [
+            "instance_uid"
+          ]
+        },
+        {
+          "required": [
+            "ip"
+          ]
+        },
+        {
+          "required": [
+            "interface_uid"
+          ]
+        },
+        {
+          "required": [
+            "name"
+          ]
+        },
+        {
+          "required": [
+            "interface_name"
+          ]
+        },
+        {
+          "required": [
+            "hostname"
+          ]
+        }
+      ],
+      "properties": {
+        "region": {
+          "title": "Region",
+          "type": "string"
+        },
+        "last_seen_time_dt": {
+          "title": "Last Seen",
+          "type": "string"
+        },
+        "interface_name": {
+          "title": "Network Interface Name",
+          "type": "string"
+        },
+        "uid": {
+          "title": "Unique ID",
+          "type": "string"
+        },
+        "interface_uid": {
+          "title": "Network Interface ID",
+          "type": "string"
+        },
+        "modified_time": {
+          "title": "Modified Time",
+          "type": "integer"
+        },
+        "created_time_dt": {
+          "title": "Created Time",
+          "type": "string"
+        },
+        "os": {
+          "$ref": "#/$defs/os",
+          "title": "OS"
+        },
+        "desc": {
+          "title": "Description",
+          "type": "string"
+        },
+        "os_machine_uuid": {
+          "title": "OS Machine UUID",
+          "type": "string"
+        },
+        "hypervisor": {
+          "title": "Hypervisor",
+          "type": "string"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/$defs/location",
+          "title": "Geo Location"
+        },
+        "is_backed_up": {
+          "title": "Back Ups Configured",
+          "type": "boolean"
+        },
+        "instance_uid": {
+          "title": "Instance ID",
+          "type": "string"
+        },
+        "first_seen_time": {
+          "title": "First Seen",
+          "type": "integer"
+        },
+        "mac": {
+          "title": "MAC Address",
+          "type": "string"
+        },
+        "imei_list": {
+          "items": {
+            "type": "string"
+          },
+          "title": "IMEI List",
+          "type": "array"
+        },
+        "org": {
+          "$ref": "#/$defs/organization",
+          "title": "Organization"
+        },
+        "risk_level": {
+          "title": "Risk Level",
+          "type": "string"
+        },
+        "image": {
+          "$ref": "#/$defs/image",
+          "title": "Image"
+        },
+        "created_time": {
+          "title": "Created Time",
+          "type": "integer"
+        },
+        "is_shared": {
+          "title": "Shared Device",
+          "type": "boolean"
+        },
+        "subnet_uid": {
+          "title": "Subnet UID",
+          "type": "string"
+        },
+        "meid": {
+          "title": "MEID",
+          "type": "string"
+        },
+        "vendor_name": {
+          "title": "Vendor Name",
+          "type": "string"
+        },
+        "zone": {
+          "title": "Network Zone",
+          "type": "string"
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/$defs/group"
+          },
+          "title": "Groups",
+          "type": "array"
+        },
+        "risk_score": {
+          "title": "Risk Score",
+          "type": "integer"
+        },
+        "is_personal": {
+          "title": "Personal Device",
+          "type": "boolean"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "first_seen_time_dt": {
+          "title": "First Seen",
+          "type": "string"
+        },
+        "hw_info": {
+          "$ref": "#/$defs/device_hw_info",
+          "title": "Hardware Info"
+        },
+        "iccid": {
+          "title": "ICCID",
+          "type": "string"
+        },
+        "namespace_pid": {
+          "title": "Namespace PID",
+          "type": "integer"
+        },
+        "uid_alt": {
+          "title": "Alternate ID",
+          "type": "string"
+        },
+        "boot_time_dt": {
+          "title": "Boot Time",
+          "type": "string"
+        },
+        "udid": {
+          "title": "Unique Device Identifier",
+          "type": "string"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "type_id": {
+          "enum": [
+            3,
+            6,
+            0,
+            1,
+            2,
+            99,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            15,
+            13
+          ],
+          "title": "Type ID",
+          "type": "integer"
+        },
+        "last_seen_time": {
+          "title": "Last Seen",
+          "type": "integer"
+        },
+        "owner": {
+          "$ref": "#/$defs/user",
+          "title": "Owner"
+        },
+        "boot_time": {
+          "title": "Boot Time",
+          "type": "integer"
+        },
+        "is_supervised": {
+          "title": "Supervised Device",
+          "type": "boolean"
+        },
+        "is_managed": {
+          "title": "Managed Device",
+          "type": "boolean"
+        },
+        "container": {
+          "$ref": "#/$defs/container",
+          "title": "Container"
+        },
+        "risk_level_id": {
+          "enum": [
+            3,
+            0,
+            1,
+            2,
+            99,
+            4
+          ],
+          "title": "Risk Level ID",
+          "type": "integer"
+        },
+        "modified_time_dt": {
+          "title": "Modified Time",
+          "type": "string"
+        },
+        "is_trusted": {
+          "title": "Trusted Device",
+          "type": "boolean"
+        },
+        "boot_uid": {
+          "title": "Boot UID",
+          "type": "string"
+        },
+        "network_interfaces": {
+          "items": {
+            "$ref": "#/$defs/network_interface"
+          },
+          "title": "Network Interfaces",
+          "type": "array"
+        },
+        "autoscale_uid": {
+          "title": "Autoscale UID",
+          "type": "string"
+        },
+        "vpc_uid": {
+          "title": "VPC UID",
+          "type": "string"
+        },
+        "subnet": {
+          "title": "Subnet",
+          "type": "string"
+        },
+        "eid": {
+          "title": "EID",
+          "type": "string"
+        },
+        "domain": {
+          "title": "Domain",
+          "type": "string"
+        },
+        "imei": {
+          "title": "IMEI",
+          "type": "string"
+        },
+        "agent_list": {
+          "items": {
+            "$ref": "#/$defs/agent"
+          },
+          "title": "Agent List",
+          "type": "array"
+        },
+        "ip": {
+          "title": "IP Address",
+          "type": "string"
+        },
+        "hostname": {
+          "title": "Hostname",
+          "type": "string"
+        },
+        "vlan_uid": {
+          "title": "VLAN",
+          "type": "string"
+        },
+        "is_mobile_account_active": {
+          "title": "Mobile Account Active",
+          "type": "boolean"
+        },
+        "is_compliant": {
+          "title": "Compliant Device",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type_id"
+      ],
+      "title": "Device",
+      "type": "object"
+    },
+    "digital_signature": {
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": {
+          "title": "Algorithm",
+          "type": "string"
+        },
+        "algorithm_id": {
+          "enum": [
+            3,
+            0,
+            1,
+            2,
+            99,
+            4
+          ],
+          "title": "Algorithm ID",
+          "type": "integer"
+        },
+        "certificate": {
+          "$ref": "#/$defs/certificate",
+          "title": "Certificate"
+        },
+        "created_time": {
+          "title": "Created Time",
+          "type": "integer"
+        },
+        "created_time_dt": {
+          "title": "Created Time",
+          "type": "string"
+        },
+        "developer_uid": {
+          "title": "Developer UID",
+          "type": "string"
+        },
+        "digest": {
+          "$ref": "#/$defs/fingerprint",
+          "title": "Message Digest"
+        },
+        "state": {
+          "title": "State",
+          "type": "string"
+        },
+        "state_id": {
+          "enum": [
+            3,
+            0,
+            1,
+            2,
+            99,
+            4,
+            5
+          ],
+          "title": "State ID",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "algorithm_id"
+      ],
+      "title": "Digital Signature",
+      "type": "object"
+    },
+    "organization": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "uid"
+          ]
+        },
+        {
+          "required": [
+            "name"
+          ]
+        }
+      ],
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "ou_name": {
+          "title": "Org Unit Name",
+          "type": "string"
+        },
+        "ou_uid": {
+          "title": "Org Unit ID",
+          "type": "string"
+        },
+        "uid": {
+          "title": "Unique ID",
+          "type": "string"
+        }
+      },
+      "title": "Organization",
+      "type": "object"
+    },
+    "encryption_details": {
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": {
+          "title": "Encryption Algorithm",
+          "type": "string"
+        },
+        "algorithm_id": {
+          "enum": [
+            3,
+            6,
+            0,
+            1,
+            2,
+            99,
+            4,
+            5
+          ],
+          "title": "Encryption Algorithm ID",
+          "type": "integer"
+        },
+        "key_length": {
+          "title": "Encryption Key Length",
+          "type": "integer"
+        },
+        "key_uid": {
+          "title": "Key UID",
+          "type": "string"
+        },
+        "type": {
+          "title": "Encryption Type",
+          "type": "string"
+        }
+      },
+      "title": "Encryption Details",
+      "type": "object"
+    },
+    "logger": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "uid"
+          ]
+        },
+        {
+          "required": [
+            "name"
+          ]
+        }
+      ],
+      "properties": {
+        "device": {
+          "$ref": "#/$defs/device",
+          "title": "Device"
+        },
+        "event_uid": {
+          "title": "Event UID",
+          "type": "string"
+        },
+        "log_level": {
+          "title": "Log Level",
+          "type": "string"
+        },
+        "log_name": {
+          "title": "Log Name",
+          "type": "string"
+        },
+        "log_provider": {
+          "title": "Log Provider",
+          "type": "string"
+        },
+        "log_version": {
+          "title": "Log Version",
+          "type": "string"
+        },
+        "logged_time": {
+          "title": "Logged Time",
+          "type": "integer"
+        },
+        "logged_time_dt": {
+          "title": "Logged Time",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "product": {
+          "$ref": "#/$defs/product",
+          "title": "Product"
+        },
+        "transmit_time": {
+          "title": "Transmission Time",
+          "type": "integer"
+        },
+        "transmit_time_dt": {
+          "title": "Transmission Time",
+          "type": "string"
+        },
+        "uid": {
+          "title": "Unique ID",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "title": "Logger",
+      "type": "object"
+    },
+    "feature": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "uid"
+          ]
+        },
+        {
+          "required": [
+            "name"
+          ]
+        }
+      ],
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "uid": {
+          "title": "Unique ID",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "title": "Feature",
+      "type": "object"
+    },
+    "ja4_fingerprint": {
+      "additionalProperties": false,
+      "properties": {
+        "section_a": {
+          "title": "JA4 Section A",
+          "type": "string"
+        },
+        "section_b": {
+          "title": "JA4 Section B",
+          "type": "string"
+        },
+        "section_c": {
+          "title": "JA4 Section C",
+          "type": "string"
+        },
+        "section_d": {
+          "title": "JA4 Section D",
+          "type": "string"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "type_id": {
+          "enum": [
+            3,
+            6,
+            0,
+            1,
+            2,
+            99,
+            4,
+            5,
+            7,
+            8,
+            9
+          ],
+          "title": "Type ID",
+          "type": "integer"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type_id",
+        "value"
+      ],
+      "title": "JA4+ Fingerprint",
+      "type": "object"
+    },
+    "http_cookie": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "title": "Domain",
+          "type": "string"
+        },
+        "expiration_time": {
+          "title": "Expiration Time",
+          "type": "integer"
+        },
+        "expiration_time_dt": {
+          "title": "Expiration Time",
+          "type": "string"
+        },
+        "http_only": {
+          "title": "HTTP Only",
+          "type": "boolean"
+        },
+        "is_http_only": {
+          "title": "HTTP Only",
+          "type": "boolean"
+        },
+        "is_secure": {
+          "title": "Secure",
+          "type": "boolean"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "samesite": {
+          "title": "SameSite",
+          "type": "string"
+        },
+        "secure": {
+          "title": "Secure",
+          "type": "boolean"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "value"
+      ],
+      "title": "HTTP Cookie",
+      "type": "object"
+    },
+    "agent": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "uid"
+          ]
+        },
+        {
+          "required": [
+            "name"
+          ]
+        }
+      ],
+      "properties": {
+        "name": {
+          "title": "Agent Name",
+          "type": "string"
+        },
+        "policies": {
+          "items": {
+            "$ref": "#/$defs/policy"
+          },
+          "title": "Agent Policies",
+          "type": "array"
+        },
+        "type": {
+          "title": "Agent Type",
+          "type": "string"
+        },
+        "type_id": {
+          "enum": [
+            3,
+            6,
+            0,
+            1,
+            2,
+            99,
+            4,
+            5,
+            7,
+            8,
+            9
+          ],
+          "title": "Type ID",
+          "type": "integer"
+        },
+        "uid": {
+          "title": "Agent ID",
+          "type": "string"
+        },
+        "uid_alt": {
+          "title": "Alternate Agent ID",
+          "type": "string"
+        },
+        "vendor_name": {
+          "title": "Vendor Name",
+          "type": "string"
+        },
+        "version": {
+          "title": "Agent Version",
+          "type": "string"
+        }
+      },
+      "title": "Agent",
+      "type": "object"
+    },
+    "key_value_object": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "values"
+          ]
+        },
+        {
+          "required": [
+            "value"
+          ]
+        }
+      ],
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Values",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Key:Value object",
+      "type": "object"
+    },
+    "metadata": {
+      "additionalProperties": false,
+      "properties": {
+        "correlation_uid": {
+          "title": "Correlation UID",
+          "type": "string"
+        },
+        "data_classification": {
+          "$ref": "#/$defs/data_classification",
+          "title": "Data Classification"
+        },
+        "data_classifications": {
+          "items": {
+            "$ref": "#/$defs/data_classification"
+          },
+          "title": "Data Classification",
+          "type": "array"
+        },
+        "debug": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Debug Information",
+          "type": "array"
+        },
+        "event_code": {
+          "title": "Event Code",
+          "type": "string"
+        },
+        "extension": {
+          "$ref": "#/$defs/extension",
+          "title": "Schema Extension"
+        },
+        "extensions": {
+          "items": {
+            "$ref": "#/$defs/extension"
+          },
+          "title": "Schema Extensions",
+          "type": "array"
+        },
+        "labels": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Labels",
+          "type": "array"
+        },
+        "log_level": {
+          "title": "Log Level",
+          "type": "string"
+        },
+        "log_name": {
+          "title": "Log Name",
+          "type": "string"
+        },
+        "log_provider": {
+          "title": "Log Provider",
+          "type": "string"
+        },
+        "log_version": {
+          "title": "Log Version",
+          "type": "string"
+        },
+        "logged_time": {
+          "title": "Logged Time",
+          "type": "integer"
+        },
+        "logged_time_dt": {
+          "title": "Logged Time",
+          "type": "string"
+        },
+        "loggers": {
+          "items": {
+            "$ref": "#/$defs/logger"
+          },
+          "title": "Loggers",
+          "type": "array"
+        },
+        "modified_time": {
+          "title": "Modified Time",
+          "type": "integer"
+        },
+        "modified_time_dt": {
+          "title": "Modified Time",
+          "type": "string"
+        },
+        "original_time": {
+          "title": "Original Time",
+          "type": "string"
+        },
+        "processed_time": {
+          "title": "Processed Time",
+          "type": "integer"
+        },
+        "processed_time_dt": {
+          "title": "Processed Time",
+          "type": "string"
+        },
+        "product": {
+          "$ref": "#/$defs/product",
+          "title": "Product"
+        },
+        "profiles": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Profiles",
+          "type": "array"
+        },
+        "sequence": {
+          "title": "Sequence Number",
+          "type": "integer"
+        },
+        "tags": {
+          "items": {
+            "$ref": "#/$defs/key_value_object"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "tenant_uid": {
+          "title": "Tenant UID",
+          "type": "string"
+        },
+        "transformation_info_list": {
+          "items": {
+            "$ref": "#/$defs/transformation_info"
+          },
+          "title": "Transformation Info",
+          "type": "array"
+        },
+        "uid": {
+          "title": "Event UID",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "product",
+        "version"
+      ],
+      "title": "Metadata",
+      "type": "object"
+    },
+    "product": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "uid"
+          ]
+        },
+        {
+          "required": [
+            "name"
+          ]
+        }
+      ],
+      "properties": {
+        "cpe_name": {
+          "title": "The product CPE identifier",
+          "type": "string"
+        },
+        "data_classification": {
+          "$ref": "#/$defs/data_classification",
+          "title": "Data Classification"
+        },
+        "data_classifications": {
+          "items": {
+            "$ref": "#/$defs/data_classification"
+          },
+          "title": "Data Classification",
+          "type": "array"
+        },
+        "feature": {
+          "$ref": "#/$defs/feature",
+          "title": "Feature"
+        },
+        "lang": {
+          "title": "Language",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "uid": {
+          "title": "Unique ID",
+          "type": "string"
+        },
+        "url_string": {
+          "title": "URL String",
+          "type": "string"
+        },
+        "vendor_name": {
+          "title": "Vendor Name",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "title": "Product",
+      "type": "object"
+    },
+    "network_endpoint": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "svc_name"
+          ]
+        },
+        {
+          "required": [
+            "interface_uid"
+          ]
+        },
+        {
+          "required": [
+            "interface_name"
+          ]
+        },
+        {
+          "required": [
+            "instance_uid"
+          ]
+        },
+        {
+          "required": [
+            "uid"
+          ]
+        },
+        {
+          "required": [
+            "hostname"
+          ]
+        },
+        {
+          "required": [
+            "ip"
+          ]
+        },
+        {
+          "required": [
+            "domain"
+          ]
+        },
+        {
+          "required": [
+            "name"
+          ]
+        }
+      ],
+      "properties": {
+        "agent_list": {
+          "items": {
+            "$ref": "#/$defs/agent"
+          },
+          "title": "Agent List",
+          "type": "array"
+        },
+        "autonomous_system": {
+          "$ref": "#/$defs/autonomous_system",
+          "title": "Autonomous System"
+        },
+        "container": {
+          "$ref": "#/$defs/container",
+          "title": "Container"
+        },
+        "domain": {
+          "title": "Domain",
+          "type": "string"
+        },
+        "hostname": {
+          "title": "Hostname",
+          "type": "string"
+        },
+        "hw_info": {
+          "$ref": "#/$defs/device_hw_info",
+          "title": "Hardware Info"
+        },
+        "instance_uid": {
+          "title": "Instance ID",
+          "type": "string"
+        },
+        "interface_name": {
+          "title": "Network Interface Name",
+          "type": "string"
+        },
+        "interface_uid": {
+          "title": "Network Interface ID",
+          "type": "string"
+        },
+        "intermediate_ips": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Intermediate IP Addresses",
+          "type": "array"
+        },
+        "ip": {
+          "title": "IP Address",
+          "type": "string"
+        },
+        "isp": {
+          "title": "ISP Name",
+          "type": "string"
+        },
+        "isp_org": {
+          "title": "ISP Org",
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/$defs/location",
+          "title": "Geo Location"
+        },
+        "mac": {
+          "title": "MAC Address",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "namespace_pid": {
+          "title": "Namespace PID",
+          "type": "integer"
+        },
+        "os": {
+          "$ref": "#/$defs/os",
+          "title": "OS"
+        },
+        "owner": {
+          "$ref": "#/$defs/user",
+          "title": "Owner"
+        },
+        "port": {
+          "title": "Port",
+          "type": "integer"
+        },
+        "proxy_endpoint": {
+          "$ref": "#/$defs/network_proxy",
+          "title": "Proxy Endpoint"
+        },
+        "subnet_uid": {
+          "title": "Subnet UID",
+          "type": "string"
+        },
+        "svc_name": {
+          "title": "Service Name",
+          "type": "string"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "type_id": {
+          "enum": [
+            3,
+            6,
+            0,
+            1,
+            2,
+            99,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            15,
+            13
+          ],
+          "title": "Type ID",
+          "type": "integer"
+        },
+        "uid": {
+          "title": "Unique ID",
+          "type": "string"
+        },
+        "vlan_uid": {
+          "title": "VLAN",
+          "type": "string"
+        },
+        "vpc_uid": {
+          "title": "VPC UID",
+          "type": "string"
+        },
+        "zone": {
+          "title": "Network Zone",
+          "type": "string"
+        }
+      },
+      "title": "Network Endpoint",
+      "type": "object"
+    },
+    "tls_extension": {
+      "additionalProperties": false,
+      "properties": {
+        "data": {
+          "title": "Data"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "type_id": {
+          "enum": [
+            0,
+            1,
+            99,
+            5,
+            10,
+            14,
+            15,
+            16,
+            18,
+            20,
+            21,
+            43,
+            44,
+            45,
+            47,
+            49,
+            50,
+            51,
+            13,
+            19,
+            41,
+            42,
+            48
+          ],
+          "title": "Type ID",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "type_id"
+      ],
+      "title": "TLS Extension",
+      "type": "object"
+    },
+    "policy": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "uid"
+          ]
+        },
+        {
+          "required": [
+            "name"
+          ]
+        }
+      ],
+      "properties": {
+        "data": {
+          "title": "Data"
+        },
+        "desc": {
+          "title": "Description",
+          "type": "string"
+        },
+        "group": {
+          "$ref": "#/$defs/group",
+          "title": "Group"
+        },
+        "is_applied": {
+          "title": "Applied",
+          "type": "boolean"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "uid": {
+          "title": "Unique ID",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "title": "Policy",
+      "type": "object"
+    }
+  },
+  "$id": "https://schema.ocsf.io/schema/classes/http_activity",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "required": [
+        "http_response"
+      ]
+    },
+    {
+      "required": [
+        "http_request"
+      ]
+    }
+  ],
+  "properties": {
+    "traffic": {
+      "$ref": "#/$defs/network_traffic",
+      "title": "Traffic"
+    },
+    "unmapped": {
+      "$ref": "#/$defs/object",
+      "title": "Unmapped Data"
+    },
+    "message": {
+      "title": "Message",
+      "type": "string"
+    },
+    "http_response": {
+      "$ref": "#/$defs/http_response",
+      "title": "HTTP Response"
+    },
+    "app_name": {
+      "title": "Application Name",
+      "type": "string"
+    },
+    "category_uid": {
+      "const": 4,
+      "title": "Category ID",
+      "type": "integer"
+    },
+    "ja4_fingerprint_list": {
+      "items": {
+        "$ref": "#/$defs/ja4_fingerprint"
+      },
+      "title": "JA4+ Fingerprints",
+      "type": "array"
+    },
+    "duration": {
+      "title": "Duration Milliseconds",
+      "type": "integer"
+    },
+    "status_detail": {
+      "title": "Status Detail",
+      "type": "string"
+    },
+    "status_code": {
+      "title": "Status Code",
+      "type": "string"
+    },
+    "type_name": {
+      "title": "Type Name",
+      "type": "string"
+    },
+    "raw_data": {
+      "title": "Raw Data",
+      "type": "string"
+    },
+    "time": {
+      "title": "Event Time",
+      "type": "integer"
+    },
+    "status_id": {
+      "enum": [
+        0,
+        1,
+        2,
+        99
+      ],
+      "title": "Status ID",
+      "type": "integer"
+    },
+    "status": {
+      "title": "Status",
+      "type": "string"
+    },
+    "activity_id": {
+      "enum": [
+        3,
+        6,
+        0,
+        1,
+        2,
+        99,
+        4,
+        5,
+        7,
+        8
+      ],
+      "title": "Activity ID",
+      "type": "integer"
+    },
+    "file": {
+      "$ref": "#/$defs/file",
+      "title": "File"
+    },
+    "observables": {
+      "items": {
+        "$ref": "#/$defs/observable"
+      },
+      "title": "Observables",
+      "type": "array"
+    },
+    "enrichments": {
+      "items": {
+        "$ref": "#/$defs/enrichment"
+      },
+      "title": "Enrichments",
+      "type": "array"
+    },
+    "http_request": {
+      "$ref": "#/$defs/http_request",
+      "title": "HTTP Request"
+    },
+    "proxy": {
+      "$ref": "#/$defs/network_proxy",
+      "title": "Proxy"
+    },
+    "class_uid": {
+      "const": 4002,
+      "title": "Class ID",
+      "type": "integer"
+    },
+    "http_status": {
+      "title": "HTTP Status",
+      "type": "integer"
+    },
+    "activity_name": {
+      "title": "Activity",
+      "type": "string"
+    },
+    "tls": {
+      "$ref": "#/$defs/tls",
+      "title": "TLS"
+    },
+    "start_time": {
+      "title": "Start Time",
+      "type": "integer"
+    },
+    "class_name": {
+      "title": "Class",
+      "type": "string"
+    },
+    "timezone_offset": {
+      "title": "Timezone Offset",
+      "type": "integer"
+    },
+    "raw_data_size": {
+      "title": "Raw Data Size",
+      "type": "integer"
+    },
+    "dst_endpoint": {
+      "$ref": "#/$defs/network_endpoint",
+      "title": "Destination Endpoint"
+    },
+    "severity": {
+      "title": "Severity",
+      "type": "string"
+    },
+    "category_name": {
+      "title": "Category",
+      "type": "string"
+    },
+    "severity_id": {
+      "enum": [
+        3,
+        6,
+        0,
+        1,
+        2,
+        99,
+        4,
+        5
+      ],
+      "title": "Severity ID",
+      "type": "integer"
+    },
+    "count": {
+      "title": "Count",
+      "type": "integer"
+    },
+    "http_cookies": {
+      "items": {
+        "$ref": "#/$defs/http_cookie"
+      },
+      "title": "HTTP Cookies",
+      "type": "array"
+    },
+    "end_time": {
+      "title": "End Time",
+      "type": "integer"
+    },
+    "type_uid": {
+      "title": "Type ID",
+      "type": "integer"
+    },
+    "src_endpoint": {
+      "$ref": "#/$defs/network_endpoint",
+      "title": "Source Endpoint"
+    },
+    "metadata": {
+      "$ref": "#/$defs/metadata",
+      "title": "Metadata"
+    },
+    "connection_info": {
+      "$ref": "#/$defs/network_connection_info",
+      "title": "Connection Info"
+    }
+  },
+  "required": [
+    "activity_id",
+    "category_uid",
+    "class_uid",
+    "metadata",
+    "severity_id",
+    "time",
+    "type_uid"
+  ],
+  "title": "HTTP Activity",
+  "type": "object",
+  "$comment": "Derived from the official OCSF 1.5.0 HTTP Activity JSON Schema export. Event-level profile attributes excluded using the official class API profile annotations. Nested object definitions retained as exported. Scope: core Apache HTTP Activity mapping without event profiles. Additional semantic validation is required."
+}

@@ -1,0 +1,18 @@
+{
+  "run_id": "20261108T170132_7a658aea153449268b0906a191d417ea",
+  "status": "completed",
+  "finished_at": "2026-11-08T17:01:32.507817+00:00",
+  "lines_read": 1,
+  "blank_lines": 0,
+  "parse_failed": 0,
+  "mapping_failed": 0,
+  "validator_error": 0,
+  "invalid": 0,
+  "valid": 1,
+  "saved_counts": {
+    "valid": 1,
+    "invalid": 0,
+    "parse_failed": 0
+  },
+  "error": null
+}

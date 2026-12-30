@@ -1,0 +1,175 @@
+{
+  "run_id": "20261228T173425_972650ebc1ef4e1e8f80a26a71fa0b99",
+  "source_path": "logs_ssb/access.log.4",
+  "source_type": "apache_combined",
+  "status": "completed",
+  "finished_at": "2026-12-28T17:34:28.996883+00:00",
+  "lines_read": 6547,
+  "blank_lines": 0,
+  "parse_failed": 0,
+  "mapping_failed": 0,
+  "validator_error": 0,
+  "invalid": 0,
+  "valid": 6547,
+  "partial_normalized": 196,
+  "non_standard_method": 11,
+  "saved_counts": {
+    "valid": 6547,
+    "invalid": 0,
+    "parse_failed": 0
+  },
+  "db_path": "/Users/jowinjosephraju/SOAR_AUTO/output/maestro.db",
+  "correlation": {
+    "run_id": "20261228T173425_972650ebc1ef4e1e8f80a26a71fa0b99",
+    "cases_created": 1488,
+    "unique_source_ips": 505,
+    "severity_counts": {
+      "benign": 1040,
+      "medium": 193,
+      "low": 201,
+      "high": 43,
+      "critical": 11
+    },
+    "top_cases": [
+      {
+        "case_id": "CASE-20261228T173425-66.132.195.109-001",
+        "src_ip": "66.132.195.109",
+        "severity": "critical",
+        "risk_score": 100.0,
+        "event_count": 5,
+        "signals": [
+          "known_scanner_ua:1",
+          "tls_on_http_port:2",
+          "non_standard_method:1",
+          "risky_http_methods:PRI",
+          "elevated_4xx:3"
+        ]
+      },
+      {
+        "case_id": "CASE-20261228T173425-66.132.195.115-001",
+        "src_ip": "66.132.195.115",
+        "severity": "critical",
+        "risk_score": 100.0,
+        "event_count": 5,
+        "signals": [
+          "known_scanner_ua:1",
+          "tls_on_http_port:2",
+          "non_standard_method:1",
+          "risky_http_methods:PRI",
+          "elevated_4xx:3"
+        ]
+      },
+      {
+        "case_id": "CASE-20261228T173425-66.132.195.84-001",
+        "src_ip": "66.132.195.84",
+        "severity": "critical",
+        "risk_score": 100.0,
+        "event_count": 5,
+        "signals": [
+          "known_scanner_ua:1",
+          "tls_on_http_port:2",
+          "non_standard_method:1",
+          "risky_http_methods:PRI",
+          "elevated_4xx:3"
+        ]
+      },
+      {
+        "case_id": "CASE-20261228T173425-66.132.195.87-001",
+        "src_ip": "66.132.195.87",
+        "severity": "critical",
+        "risk_score": 100.0,
+        "event_count": 5,
+        "signals": [
+          "known_scanner_ua:1",
+          "tls_on_http_port:2",
+          "non_standard_method:1",
+          "risky_http_methods:PRI",
+          "elevated_4xx:3"
+        ]
+      },
+      {
+        "case_id": "CASE-20261228T173425-66.132.195.99-001",
+        "src_ip": "66.132.195.99",
+        "severity": "critical",
+        "risk_score": 100.0,
+        "event_count": 5,
+        "signals": [
+          "known_scanner_ua:1",
+          "tls_on_http_port:2",
+          "non_standard_method:1",
+          "risky_http_methods:PRI",
+          "elevated_4xx:3"
+        ]
+      },
+      {
+        "case_id": "CASE-20261228T173425-199.45.155.105-001",
+        "src_ip": "199.45.155.105",
+        "severity": "critical",
+        "risk_score": 100.0,
+        "event_count": 3,
+        "signals": [
+          "known_scanner_ua:1",
+          "tls_on_http_port:1",
+          "non_standard_method:1",
+          "risky_http_methods:PRI",
+          "elevated_4xx:2"
+        ]
+      },
+      {
+        "case_id": "CASE-20261228T173425-66.132.172.130-001",
+        "src_ip": "66.132.172.130",
+        "severity": "critical",
+        "risk_score": 100.0,
+        "event_count": 3,
+        "signals": [
+          "known_scanner_ua:1",
+          "tls_on_http_port:1",
+          "non_standard_method:1",
+          "risky_http_methods:PRI",
+          "elevated_4xx:2"
+        ]
+      },
+      {
+        "case_id": "CASE-20261228T173425-66.132.186.180-001",
+        "src_ip": "66.132.186.180",
+        "severity": "critical",
+        "risk_score": 100.0,
+        "event_count": 3,
+        "signals": [
+          "known_scanner_ua:1",
+          "tls_on_http_port:1",
+          "non_standard_method:1",
+          "risky_http_methods:PRI",
+          "elevated_4xx:2"
+        ]
+      },
+      {
+        "case_id": "CASE-20261228T173425-66.132.172.185-001",
+        "src_ip": "66.132.172.185",
+        "severity": "critical",
+        "risk_score": 86.0,
+        "event_count": 3,
+        "signals": [
+          "known_scanner_ua:1",
+          "tls_on_http_port:1",
+          "non_standard_method:1",
+          "risky_http_methods:PRI"
+        ]
+      },
+      {
+        "case_id": "CASE-20261228T173425-213.209.159.74-001",
+        "src_ip": "213.209.159.74",
+        "severity": "critical",
+        "risk_score": 81.7,
+        "event_count": 37,
+        "signals": [
+          "suspicious_paths:5",
+          "tls_on_http_port:1",
+          "high_request_rate:37.0_rpm",
+          "path_enumeration:34"
+        ]
+      }
+    ]
+  },
+  "error": null
+}
